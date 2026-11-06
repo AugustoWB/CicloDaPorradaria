@@ -1,0 +1,29 @@
+using UnityEngine;
+
+public class idleState : BaseState
+{
+    private playerSM _playerSM; // referência para a máquina de estados do player, que é passada como parâmetro no construtor do estado de idle
+    private float horizontalInput; // variável pra armazenar o input horizontal do player, que é usado pra verificar se o player tá se movendo ou não
+
+    // construtor pra inicializar o estado de idle. Ele recebe o stateMachine como parâmetro e chama o construtor da classe base com o nome do estado "Idle" e a stateMachine
+    // O construtor é usado para criar uma instância do estado de idle e associá-lo à máquina de estados.
+    public idleState(playerSM stateMachine) : base("Idle", stateMachine)
+    {
+        _playerSM = stateMachine; // armazena a referência para a máquina de estados do player, que é passada como parâmetro no construtor do estado de idle. Para poder acessar os outros estados do player (como o moveState) a partir do estado de idle.
+    }
+
+    public override void Enter()
+    {
+        base.Enter(); // chama o método Enter() da classe base, que é responsável por executar a lógica de entrada do estado de idle.
+        Debug.Log("Entrou no estado de Idle"); // debugzinho básico REMOVER DEPOIS
+        horizontalInput = 0f; // zera o input horizontal do player, pra ele não ficar se movendo enquanto tá no estado de idle
+    }
+
+    public override void UpdateLogic()
+    {
+        base.UpdateLogic();
+        horizontalInput = Input.GetAxisRaw("Horizontal"); 
+        if (Mathf.Abs(horizontalInput) > Mathf.Epsilon) // essa maluquice de Mathf.Epsilon é pra evitar que o player fique se movendo quando o input for muito pequeno (tipo 0.0001), que é o que acontece quando o player tá parado e o input do teclado ou do controle tá meio "solto". Acredito que deve ajudar quando tem drift no controle também
+            stateMachine.ChangeState(_playerSM.moveState); // se o input horizontal for maior que 0.0001, muda pro estado de move.
+    }
+}
