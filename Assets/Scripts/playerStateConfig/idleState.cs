@@ -28,10 +28,27 @@ public class idleState : BaseState
     public override void UpdateLogic()
     {
         base.UpdateLogic();
+
         horizontalInput = Input.GetAxisRaw("Horizontal");
         verticalInput = Input.GetAxisRaw("Vertical");
+
+        //inicio da lógica de transição de estados: #################
+
         // eu passei um bom tempo tentando entender porque o player não se mexia ao apertar as teclas de movimento para cima e para baixo. No fim, descobri que o problema era aqui no idleState. eu não estava gerenciando corretamente a troca para o estado de move.
         if (Mathf.Abs(horizontalInput) > Mathf.Epsilon || Mathf.Abs(verticalInput) > Mathf.Epsilon) // essa maluquice de Mathf.Epsilon é pra evitar que o player fique se movendo quando o input for muito pequeno (tipo 0.0001), que é o que acontece quando o player tá parado e o input do teclado ou do controle tá meio "solto". Acredito que deve ajudar quando tem drift no controle também
             stateMachine.ChangeState(_playerSM.moveState); // se o input horizontal for maior que 0.0001, muda pro estado de move.
+
+        // checagem se o sprite está encostando na sombra, se não estiver, muda pro estado de falling.
+        if (_playerSM.playerSpriteObj.localPosition.y > _playerSM.playerShadowObj.localPosition.y)
+        {
+            stateMachine.ChangeState(_playerSM.fallingState);
+        }
+        //fim da lógica de transição de estados: #################
+    }
+
+    public override void UpdatePhysics()
+    {
+        base.UpdatePhysics();
+        _playerSM.isGroundedCheck(); // chama a função que checa se o player tá no chão ou não, que vai ser usada pra mudar pro estado de falling caso o player não esteja no chão.
     }
 }
