@@ -4,6 +4,7 @@ public class idleState : BaseState
 {
     private playerSM _playerSM; // referência para a máquina de estados do player, que é passada como parâmetro no construtor do estado de idle
     private float horizontalInput; // variável pra armazenar o input horizontal do player, que é usado pra verificar se o player tá se movendo ou não
+    private float verticalInput; // variável pra armazenar o input vertical do player, que é usado pra verificar se o player tá se movendo ou não
 
     // construtor pra inicializar o estado de idle. Ele recebe o stateMachine como parâmetro e chama o construtor da classe base com o nome do estado "Idle" e a stateMachine
     // O construtor é usado para criar uma instância do estado de idle e associá-lo à máquina de estados.
@@ -14,6 +15,11 @@ public class idleState : BaseState
 
     public override void Enter()
     {
+        // garante que o jogador não vai deslizar quando entrar no estado de idle, zerando a velocidade do rigidbody do player. 
+        _playerSM.rigidBody.linearVelocity = Vector3.zero;
+        // eu quebrei a cabeça pra entender pq estava deslizando e no fim é porque ele trocava pro idle e o rigidbody ainda tava com a velocidade do moveState, então ele continuava deslizando.
+        // 
+
         base.Enter(); // chama o método Enter() da classe base, que é responsável por executar a lógica de entrada do estado de idle.
         Debug.Log("Entrou no estado de Idle"); // debugzinho básico REMOVER DEPOIS
         horizontalInput = 0f; // zera o input horizontal do player, pra ele não ficar se movendo enquanto tá no estado de idle
@@ -22,8 +28,10 @@ public class idleState : BaseState
     public override void UpdateLogic()
     {
         base.UpdateLogic();
-        horizontalInput = Input.GetAxisRaw("Horizontal"); 
-        if (Mathf.Abs(horizontalInput) > Mathf.Epsilon) // essa maluquice de Mathf.Epsilon é pra evitar que o player fique se movendo quando o input for muito pequeno (tipo 0.0001), que é o que acontece quando o player tá parado e o input do teclado ou do controle tá meio "solto". Acredito que deve ajudar quando tem drift no controle também
+        horizontalInput = Input.GetAxisRaw("Horizontal");
+        verticalInput = Input.GetAxisRaw("Vertical");
+        // eu passei um bom tempo tentando entender porque o player não se mexia ao apertar as teclas de movimento para cima e para baixo. No fim, descobri que o problema era aqui no idleState. eu não estava gerenciando corretamente a troca para o estado de move.
+        if (Mathf.Abs(horizontalInput) > Mathf.Epsilon || Mathf.Abs(verticalInput) > Mathf.Epsilon) // essa maluquice de Mathf.Epsilon é pra evitar que o player fique se movendo quando o input for muito pequeno (tipo 0.0001), que é o que acontece quando o player tá parado e o input do teclado ou do controle tá meio "solto". Acredito que deve ajudar quando tem drift no controle também
             stateMachine.ChangeState(_playerSM.moveState); // se o input horizontal for maior que 0.0001, muda pro estado de move.
     }
 }
