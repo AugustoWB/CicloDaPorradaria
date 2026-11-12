@@ -39,9 +39,16 @@ public class idleState : BaseState
             stateMachine.ChangeState(_playerSM.moveState); // se o input horizontal for maior que 0.0001, muda pro estado de move.
 
         // checagem se o sprite está encostando na sombra, se não estiver, muda pro estado de falling.
-        if (_playerSM.playerSpriteObj.localPosition.y > _playerSM.playerShadowObj.localPosition.y)
+        if (_playerSM.playerSpriteObj.localPosition.y > _playerSM.playerShadowObj.localPosition.y && !_playerSM.isGrounded && !_playerSM.isJumping)
         {
             stateMachine.ChangeState(_playerSM.fallingState);
+        }
+
+
+        if (Input.GetButtonDown("Jump")) // se o player apertar o botão de pulo, muda pro estado de jump.
+        {
+            stateMachine.ChangeState(_playerSM.jumpState);
+            Debug.Log("Entrou no estado de Jump"); // debugzinho básico REMOVER DEPOIS
         }
         //fim da lógica de transição de estados: #################
     }

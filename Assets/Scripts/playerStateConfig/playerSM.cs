@@ -13,6 +13,18 @@ public class playerSM : StateMachine
     public Transform playerSpriteObj;
     public Transform playerShadowObj;
 
+    private float groundCheckDistance = 0.1f; // distância que o raycast vai percorrer pra checar se o player tá no chão ou não
+    public LayerMask groundLayer;
+
+    public bool isGrounded = true; // variável pra checar se o player tá no chão ou não
+    public bool isJumping = false;
+
+    public float jumpForce; // força do pulo do player (usando no jumpState)
+    public float verticalVelocity;
+    public float gravity = 25f;
+
+    // essa variavel vai ser usada pra checar a diferença de altura entre o sprite do player e a sombra do player, pra saber se o player tá no chão ou não. (usando no idleState e no fallingState)
+    public float heightDifference;
 
     //fim da área de declaração de variáveis e componentes ________________________
 
@@ -21,9 +33,10 @@ public class playerSM : StateMachine
     [HideInInspector] public jumpState jumpState;
     [HideInInspector] public fallingState fallingState;
 
-    public bool isGrounded = true; // variável pra checar se o player tá no chão ou não
 
     //status:
+    public int playerNumber; // variável pra checar qual player é, que vai ser usada pra diferenciar os players na hora de aplicar os inputs (ainda não implementei a lógica de inputs, mas já deixei a variável aqui pra quando for implementar)
+    public int playerLevel;
     public float healthVar; // variável pra checar a vida do player, que vai ser usada pra checar se o player morreu ou não. (ainda não implementei a morte do player, mas já deixei a variável aqui pra quando for implementar)
     public float manaVar; // variável pra checar a mana do player, que vai ser usada pra checar se o player pode usar habilidades ou não. (ainda não implementei as habilidades do player, mas já deixei a variável aqui pra quando for implementar)
 
@@ -42,17 +55,33 @@ public class playerSM : StateMachine
         return idleState;
     }
 
+    // funções da FSM dos players
+
     public void isGroundedCheck() // função pra checar se o player tá no chão ou não, que vai ser usada no UpdateLogic() do idleState e do moveState.
     {
-        if (playerSpriteObj.localPosition.y <= playerShadowObj.localPosition.y + 0.01f)
-        {
-            isGrounded = true;
-            Debug.Log("Player está no chão"); // debugzinho básico REMOVER DEPOIS
-        }
-        else
-        {
-            isGrounded = false;
-            Debug.Log("Player não está no chão"); // debugzinho básico REMOVER DEPOIS
-        }
+        RaycastHit2D hit = Physics2D.Raycast(playerSpriteObj.position, Vector2.down, groundCheckDistance, groundLayer);
+        isGrounded = hit.collider != null; // se o raycast colidir com algum objeto do layer "groundLayer", o player tá no chão, então a variável isGrounded recebe true, caso contrário, recebe false.
+    }
+
+    public void fallingGravity()
+    {
+        verticalVelocity -= gravity * Time.deltaTime; // aplica a gravidade na velocidade vertical
+
+        Vector3 position = playerSpriteObj.localPosition; // pega a posição local do sprite do player
+        position.y += verticalVelocity * Time.deltaTime; // atualiza a posição vertical com a velocidade
+        playerSpriteObj.localPosition = position; // aplica a nova posição ao sprite do player
+    }
+
+    public void UpdateHeightDifference() // função pra atualizar a diferença de altura entre o sprite do player e a sombra do player, que vai ser usada no UpdateLogic() do idleState e do fallingState.
+    {
+        heightDifference = playerSpriteObj.localPosition.y - playerShadowObj.localPosition.y; // calcula a diferença de altura entre o sprite do player e a sombra do player
+        //Debug.Log("Diferença de altura: " + heightDifference); // debugzinho básico REMOVER DEPOIS
+    }
+
+    private void OnDrawGizmos()
+    {
+        // desenha uma linha no editor do Unity pra mostrar a distância que o raycast vai percorrer pra checar se o player tá no chão ou não
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(playerSpriteObj.position, playerSpriteObj.position + Vector3.down * groundCheckDistance);
     }
 }
