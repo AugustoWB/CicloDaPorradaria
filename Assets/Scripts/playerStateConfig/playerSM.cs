@@ -23,8 +23,6 @@ public class playerSM : StateMachine
     public float verticalVelocity;
     public float gravity = 25f;
 
-    // essa variavel vai ser usada pra checar a diferença de altura entre o sprite do player e a sombra do player, pra saber se o player tá no chão ou não. (usando no idleState e no fallingState)
-    public float heightDifference;
 
     //fim da área de declaração de variáveis e componentes ________________________
 
@@ -70,12 +68,6 @@ public class playerSM : StateMachine
         Vector3 position = playerSpriteObj.localPosition; // pega a posição local do sprite do player
         position.y += verticalVelocity * Time.deltaTime; // atualiza a posição vertical com a velocidade
         playerSpriteObj.localPosition = position; // aplica a nova posição ao sprite do player
-    }
-
-    public void UpdateHeightDifference() // função pra atualizar a diferença de altura entre o sprite do player e a sombra do player, que vai ser usada no UpdateLogic() do idleState e do fallingState.
-    {
-        heightDifference = playerSpriteObj.localPosition.y - playerShadowObj.localPosition.y; // calcula a diferença de altura entre o sprite do player e a sombra do player
-        //Debug.Log("Diferença de altura: " + heightDifference); // debugzinho básico REMOVER DEPOIS
     }
 
     private void OnDrawGizmos()

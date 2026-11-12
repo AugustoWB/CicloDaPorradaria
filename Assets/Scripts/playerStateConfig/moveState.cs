@@ -30,7 +30,12 @@ public class moveState : BaseState
         horizontalInput = Input.GetAxisRaw("Horizontal");
         verticalInput = Input.GetAxisRaw("Vertical");
         if (Mathf.Abs(horizontalInput) == 0 && Mathf.Abs(verticalInput) == 0) // se o input horizontal e vertical forem iguais a 0, muda pro estado de idle.
-            stateMachine.ChangeState(_playerSM.idleState);
+            stateMachine.ChangeState(_playerSM.idleState, StateLayer.Movement);
+
+        if (Input.GetButtonDown("Jump") && _playerSM.isGrounded) // se o player apertar o botão de pulo, muda pro estado de jump.
+        {
+            stateMachine.ChangeState(_playerSM.jumpState, StateLayer.Vertical);
+        }
     }
 
     public override void UpdatePhysics()

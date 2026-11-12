@@ -13,7 +13,6 @@ public class fallingState : BaseState
     public override void Enter()
     {
         base.Enter();
-        _playerSM.verticalVelocity = 0f; // zera a velocidade vertical ao entrar no estado de falling (pra começar a cair e não acelerar)
     }
 
     public override void UpdateLogic()
@@ -22,19 +21,19 @@ public class fallingState : BaseState
         // volta pro estado de idle quando o sprite do player estiver na mesma altura da sombra (ou abaixo dela)
         if (_playerSM.isGrounded)
         {
-            stateMachine.ChangeState(_playerSM.idleState);
+            stateMachine.ChangeState(_playerSM.idleState, StateLayer.Movement);
         }
     }
 
     public override void UpdatePhysics()
     {
         base.UpdatePhysics();
-        _playerSM.UpdateHeightDifference(); // chama a função que atualiza a diferença de altura entre o sprite do player e a sombra do player, que vai ser usada no UpdateLogic() do idleState e do fallingState.
         _playerSM.fallingGravity(); // chama a função que aplica a gravidade no sprite do player, fazendo ele cair
         _playerSM.isGroundedCheck(); // chama a função que checa se o player tá no chão ou não, que vai ser usada pra mudar pro estado de falling caso o player não esteja no chão.
         if (_playerSM.isGrounded) // se o player estiver no chão, muda pro estado de idle.
         {
-            stateMachine.ChangeState(_playerSM.idleState);
+            stateMachine.ChangeState(_playerSM.idleState, StateLayer.Movement);
+            stateMachine.clearState(StateLayer.Vertical); // limpa o estado de verticalidade (falling) quando o player estiver no chão, pra não ficar preso no estado de falling.
         }
     }
 }

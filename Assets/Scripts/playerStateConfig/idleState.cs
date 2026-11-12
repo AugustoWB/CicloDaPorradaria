@@ -21,7 +21,6 @@ public class idleState : BaseState
         // 
 
         base.Enter(); // chama o método Enter() da classe base, que é responsável por executar a lógica de entrada do estado de idle.
-        Debug.Log("Entrou no estado de Idle"); // debugzinho básico REMOVER DEPOIS
         horizontalInput = 0f; // zera o input horizontal do player, pra ele não ficar se movendo enquanto tá no estado de idle
     }
 
@@ -36,19 +35,18 @@ public class idleState : BaseState
 
         // eu passei um bom tempo tentando entender porque o player não se mexia ao apertar as teclas de movimento para cima e para baixo. No fim, descobri que o problema era aqui no idleState. eu não estava gerenciando corretamente a troca para o estado de move.
         if (Mathf.Abs(horizontalInput) > Mathf.Epsilon || Mathf.Abs(verticalInput) > Mathf.Epsilon) // essa maluquice de Mathf.Epsilon é pra evitar que o player fique se movendo quando o input for muito pequeno (tipo 0.0001), que é o que acontece quando o player tá parado e o input do teclado ou do controle tá meio "solto". Acredito que deve ajudar quando tem drift no controle também
-            stateMachine.ChangeState(_playerSM.moveState); // se o input horizontal for maior que 0.0001, muda pro estado de move.
+            stateMachine.ChangeState(_playerSM.moveState, StateLayer.Movement); // se o input horizontal for maior que 0.0001, muda pro estado de move.
 
         // checagem se o sprite está encostando na sombra, se não estiver, muda pro estado de falling.
         if (_playerSM.playerSpriteObj.localPosition.y > _playerSM.playerShadowObj.localPosition.y && !_playerSM.isGrounded && !_playerSM.isJumping)
         {
-            stateMachine.ChangeState(_playerSM.fallingState);
+            stateMachine.ChangeState(_playerSM.fallingState, StateLayer.Vertical);
         }
 
 
-        if (Input.GetButtonDown("Jump")) // se o player apertar o botão de pulo, muda pro estado de jump.
+        if (Input.GetButtonDown("Jump") && _playerSM.isGrounded) // se o player apertar o botão de pulo, muda pro estado de jump.
         {
-            stateMachine.ChangeState(_playerSM.jumpState);
-            Debug.Log("Entrou no estado de Jump"); // debugzinho básico REMOVER DEPOIS
+            stateMachine.ChangeState(_playerSM.jumpState, StateLayer.Vertical);
         }
         //fim da lógica de transição de estados: #################
     }

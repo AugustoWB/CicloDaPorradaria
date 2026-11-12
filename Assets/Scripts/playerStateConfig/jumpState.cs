@@ -26,7 +26,6 @@ public class jumpState : BaseState
     {
         base.UpdatePhysics();
         jumpLogic(); // chama a função que aplica a lógica do pulo, que vai ser usada no UpdatePhysics() do jumpState.
-        _playerSM.UpdateHeightDifference(); // chama a função que atualiza a diferença de altura entre o sprite do player e a sombra do player, que vai ser usada no UpdateLogic() do idleState e do fallingState.
         _playerSM.isGroundedCheck(); // chama a função que checa se o player tá no chão ou não, que é usada pra mudar pro estado de idle caso o player esteja no chão.
     }
 
@@ -48,7 +47,7 @@ public class jumpState : BaseState
         // Quando começar a descer, entra no Falling
         if (_playerSM.verticalVelocity <= 0f)
         {
-            stateMachine.ChangeState(_playerSM.fallingState);
+            stateMachine.ChangeState(_playerSM.fallingState, StateLayer.Vertical);
         }
     }
 }
