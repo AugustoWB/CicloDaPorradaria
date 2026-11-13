@@ -26,6 +26,7 @@ public class playerSM : StateMachine
 
     //fim da área de declaração de variáveis e componentes ________________________
 
+    //Começo da lista de estados do player
     [HideInInspector] public idleState idleState; // esse é o estado de idle, ele vai ser inicializado no Start() e vai ser usado como estado inicial do player (botei ele como public pra poder acessar ele de fora da classe, mas escondi ele do inspector pra não poluir a interface do Unity)
     [HideInInspector] public moveState moveState;
     [HideInInspector] public jumpState jumpState;
