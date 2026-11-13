@@ -30,6 +30,7 @@ public class playerSM : StateMachine
     [HideInInspector] public moveState moveState;
     [HideInInspector] public jumpState jumpState;
     [HideInInspector] public fallingState fallingState;
+    [HideInInspector] public runState runState;
 
 
     //status:
