@@ -36,6 +36,10 @@ public class moveState : BaseState
         {
             stateMachine.ChangeState(_playerSM.jumpState, StateLayer.Vertical);
         }
+        if (Input.GetKey(KeyCode.LeftShift) && _playerSM.isGrounded && !_playerSM.isJumping)
+        {
+            MoveRun(horizontalInput, verticalInput); 
+        };
     }
 
     public override void UpdatePhysics()
@@ -57,6 +61,16 @@ public class moveState : BaseState
         if (canMove)
         {
             Vector3 targetVelocity = new Vector2(hMove, vMove).normalized * _playerSM.moveSpeed; // normaliza o vetor de velocidade pra não ficar mais rápido na diagonal, e multiplica pela velocidade de movimento do player.
+            _playerSM.rigidBody.linearVelocity = Vector3.SmoothDamp(_playerSM.rigidBody.linearVelocity, targetVelocity, ref targetVelocity, 0.05f);
+
+        }
+    }
+    public void MoveRun(float hMove, float vMove)
+    {
+        // depois no futuro seria legal arrumar a aceleração do personagem, pra ele começar logo a andar e não ficar deslizando.
+        if (canMove)
+        {
+            Vector3 targetVelocity = new Vector2(hMove, vMove).normalized * _playerSM.runSpeed; // normaliza o vetor de velocidade pra não ficar mais rápido na diagonal, e multiplica pela velocidade de movimento do player.
             _playerSM.rigidBody.linearVelocity = Vector3.SmoothDamp(_playerSM.rigidBody.linearVelocity, targetVelocity, ref targetVelocity, 0.05f);
 
         }
