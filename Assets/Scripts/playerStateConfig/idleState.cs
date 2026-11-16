@@ -48,6 +48,7 @@ public class idleState : BaseState
         {
             stateMachine.ChangeState(_playerSM.jumpState, StateLayer.Vertical);
         }
+
         //fim da lógica de transição de estados: #################
     }
 

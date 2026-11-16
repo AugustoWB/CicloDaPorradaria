@@ -6,7 +6,6 @@ public class moveState : BaseState
     private playerSM _playerSM;
     private float horizontalInput;
     private float verticalInput;
-    private bool canMove = true;
     private bool facingRight = true;
     //move speed é definida no playerSM, e é usada para definir a velocidade do player no eixo x.
     // o short de rigidbody definido no playerSM é: rigidBody
@@ -54,7 +53,7 @@ public class moveState : BaseState
     public void Move(float hMove, float vMove)
     {
         // depois no futuro seria legal arrumar a aceleração do personagem, pra ele começar logo a andar e não ficar deslizando.
-        if (canMove)
+        if (_playerSM.canMove)
         {
             Vector3 targetVelocity = new Vector2(hMove, vMove).normalized * _playerSM.moveSpeed; // normaliza o vetor de velocidade pra não ficar mais rápido na diagonal, e multiplica pela velocidade de movimento do player.
             _playerSM.rigidBody.linearVelocity = Vector3.SmoothDamp(_playerSM.rigidBody.linearVelocity, targetVelocity, ref targetVelocity, 0.05f);

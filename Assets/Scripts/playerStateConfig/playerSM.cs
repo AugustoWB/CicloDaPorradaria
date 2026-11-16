@@ -22,6 +22,7 @@ public class playerSM : StateMachine
     public float jumpForce; // força do pulo do player (usando no jumpState)
     public float verticalVelocity;
     public float gravity = 25f;
+    public bool canMove = true; // vou usar isso no attack state pra fazer o player não andar caso esteja atacando no chão.
 
 
     //fim da área de declaração de variáveis e componentes ________________________
@@ -32,6 +33,7 @@ public class playerSM : StateMachine
     [HideInInspector] public jumpState jumpState;
     [HideInInspector] public fallingState fallingState;
     [HideInInspector] public runState runState;
+    [HideInInspector] public attackState attackState;
 
 
     //status:
@@ -39,6 +41,7 @@ public class playerSM : StateMachine
     public int playerLevel;
     public float healthVar; // variável pra checar a vida do player, que vai ser usada pra checar se o player morreu ou não. (ainda não implementei a morte do player, mas já deixei a variável aqui pra quando for implementar)
     public float manaVar; // variável pra checar a mana do player, que vai ser usada pra checar se o player pode usar habilidades ou não. (ainda não implementei as habilidades do player, mas já deixei a variável aqui pra quando for implementar)
+    public float attackDamage; // variável pra checar o dano do ataque do player, que vai ser usada pra checar se o player matou o inimigo ou não. (utilizado no attackState
 
     // aqui em cima é o começo da lista de estados do player. Deve ter uma forma de receber os estados de fora da classe, mas por enquanto vou deixar assim mesmo, depois eu vejo se consigo melhorar isso.
 

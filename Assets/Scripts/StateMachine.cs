@@ -4,13 +4,15 @@ using UnityEngine.Rendering;
 public enum StateLayer // enum pra definir as camadas de estados, que vai ser usada pra definir qual estado é de movimento e qual é de verticalidade (pulo/queda)
 {
     Movement,
-    Vertical
+    Vertical,
+    Action
 }
 
 public class StateMachine : MonoBehaviour
 {
     BaseState movementState;
     BaseState verticalState;
+    BaseState actionState;
 
     void Start()
     {
@@ -34,6 +36,11 @@ public class StateMachine : MonoBehaviour
         {
             verticalState.UpdateLogic();
         }
+
+        if (actionState != null)
+        {
+            actionState.UpdateLogic();
+        }
     }
 
     private void LateUpdate() // Atualiza a física do estado atual caso ela seja diferente de null
@@ -46,6 +53,11 @@ public class StateMachine : MonoBehaviour
         if (verticalState != null)
         {
             verticalState.UpdatePhysics();
+        }
+
+        if (actionState != null)
+        {
+            actionState.UpdatePhysics();
         }
 
     }
@@ -61,6 +73,11 @@ public class StateMachine : MonoBehaviour
         {
             verticalState?.Exit();
             verticalState = null;
+        }
+        else if (layer == StateLayer.Action)
+        {
+            actionState?.Exit();
+            actionState = null;
         }
     }
 
@@ -85,7 +102,14 @@ public class StateMachine : MonoBehaviour
             verticalState?.Enter();
             Debug.Log("Entrou no estado: " + verticalState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
         }
+        else if (layer == StateLayer.Action)
+        {
+            actionState?.Exit();
+            actionState = newState;
+            actionState?.Enter();
+            Debug.Log("Entrou no estado: " + actionState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
         }
+    }
 
     protected virtual BaseState GetInitialState() // Método para pegar o estado inicial, sem implementação, pois cada state machine pode ter um estado inicial diferente, então cada state machine vai sobrescrever esse método (por isso o virtual)
     {
