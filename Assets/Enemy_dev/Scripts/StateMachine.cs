@@ -70,22 +70,21 @@ public class StateMachine : MonoBehaviour
         // to só tentando pegar a ideia e estou meio confuso.
         if (layer == StateLayer.Movement)
         {
+            movementState?.Exit();
+            movementState = newState;
+            movementState?.Enter();
             if (movementState != null)
-            {
-                movementState?.Exit();
-                movementState = newState;
-                movementState?.Enter();
                 Debug.Log("Entrou no estado: " + movementState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
-            }
         }
         else if (layer == StateLayer.Vertical)
         {
             verticalState?.Exit();
             verticalState = newState;
             verticalState?.Enter();
-            Debug.Log("Entrou no estado: " + verticalState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
+            if (verticalState != null)
+                Debug.Log("Entrou no estado: " + verticalState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
         }
-        }
+    }
 
     protected virtual BaseState GetInitialState() // Método para pegar o estado inicial, sem implementação, pois cada state machine pode ter um estado inicial diferente, então cada state machine vai sobrescrever esse método (por isso o virtual)
     {
