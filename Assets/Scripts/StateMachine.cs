@@ -5,7 +5,8 @@ public enum StateLayer // enum pra definir as camadas de estados, que vai ser us
 {
     Movement,
     Vertical,
-    Action
+    Action,
+    inputs
 }
 
 public class StateMachine : MonoBehaviour
@@ -13,6 +14,7 @@ public class StateMachine : MonoBehaviour
     BaseState movementState;
     BaseState verticalState;
     BaseState actionState;
+    BaseState inputState;
 
     void Start()
     {
@@ -41,6 +43,11 @@ public class StateMachine : MonoBehaviour
         {
             actionState.UpdateLogic();
         }
+
+        if (inputState != null)
+        {
+            inputState.UpdateLogic();
+        }
     }
 
     private void LateUpdate() // Atualiza a física do estado atual caso ela seja diferente de null
@@ -60,6 +67,10 @@ public class StateMachine : MonoBehaviour
             actionState.UpdatePhysics();
         }
 
+        if (inputState != null)
+        {
+            inputState.UpdatePhysics();
+        }
     }
 
     public void clearState(StateLayer layer) // Método para limpar o estado atual, chamando o Exit do estado atual e setando ele como null (para usar, por exemplo, para retirar do falling state)
@@ -78,6 +89,11 @@ public class StateMachine : MonoBehaviour
         {
             actionState?.Exit();
             actionState = null;
+        }
+        else if (layer == StateLayer.inputs)
+        {
+            inputState?.Exit();
+            inputState = null;
         }
     }
 
@@ -108,6 +124,13 @@ public class StateMachine : MonoBehaviour
             actionState = newState;
             actionState?.Enter();
             Debug.Log("Entrou no estado: " + actionState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
+        }
+        else if (layer == StateLayer.inputs)
+        {
+            inputState?.Exit();
+            inputState = newState;
+            inputState?.Enter();
+            Debug.Log("Entrou no estado: " + inputState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
         }
     }
 
