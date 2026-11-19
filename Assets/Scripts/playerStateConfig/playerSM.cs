@@ -9,6 +9,8 @@ public class playerSM : StateMachine
 
     public Rigidbody2D rigidBody;
     public float moveSpeed = 5f;
+    [SerializeField]
+    public float runSpeed = 100f;
 
     public Transform playerSpriteObj;
     public Transform playerShadowObj;
@@ -32,7 +34,6 @@ public class playerSM : StateMachine
     [HideInInspector] public moveState moveState;
     [HideInInspector] public jumpState jumpState;
     [HideInInspector] public fallingState fallingState;
-    [HideInInspector] public runState runState;
     [HideInInspector] public attackState attackState;
 
 
