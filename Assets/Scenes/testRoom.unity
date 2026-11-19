@@ -1405,6 +1405,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::playerSM
   rigidBody: {fileID: 1835555629}
   moveSpeed: 5
+  runSpeed: 20
   playerSpriteObj: {fileID: 568788187}
   playerShadowObj: {fileID: 1741405050}
   groundLayer:
@@ -1415,7 +1416,6 @@ MonoBehaviour:
   jumpForce: 15
   verticalVelocity: 0
   gravity: 25
-  heightDifference: 0
   playerNumber: 0
   playerLevel: 0
   healthVar: 100

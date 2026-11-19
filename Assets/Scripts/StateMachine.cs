@@ -108,7 +108,7 @@ public class StateMachine : MonoBehaviour
                 movementState?.Exit();
                 movementState = newState;
                 movementState?.Enter();
-                Debug.Log("Entrou no estado: " + movementState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
+                //Debug.Log("Entrou no estado: " + movementState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
             }
         }
         else if (layer == StateLayer.Vertical)
