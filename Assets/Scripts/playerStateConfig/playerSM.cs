@@ -35,6 +35,8 @@ public class playerSM : StateMachine
     [HideInInspector] public jumpState jumpState;
     [HideInInspector] public fallingState fallingState;
     [HideInInspector] public attackState attackState;
+    [HideInInspector] public InputBuffer inputBuffer;
+
 
 
     //status:
@@ -48,10 +50,13 @@ public class playerSM : StateMachine
 
     private void Awake()
     {
+        inputBuffer = GetComponent<InputBuffer>(); // referenciando o input buffer pra poder usar ele
+
         idleState = new idleState(this); // inicializa o estado de idle, passando a própria instância do playerSM como parâmetro pro construtor do estado de idle
         moveState = new moveState(this);
         jumpState = new jumpState(this);
         fallingState = new fallingState(this);
+        attackState = new attackState(this);
     }
 
     protected override BaseState GetInitialState() //aqui é o método que vai retornar o estado inicial do player, que no caso é o estado de idle. Esse comentário é a continuação do comentário do "GetInitialState" que tá lá no StateMachine.cs.

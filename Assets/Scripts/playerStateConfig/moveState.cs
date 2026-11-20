@@ -39,6 +39,12 @@ public class moveState : BaseState
         {
             MoveRun(horizontalInput, verticalInput); 
         };
+
+        // combate:
+        if (_playerSM.inputBuffer.HasRecentInput("Light") || _playerSM.inputBuffer.HasRecentInput("Heavy"))
+        {
+            stateMachine.ChangeState(_playerSM.attackState, StateLayer.Movement);
+        }
     }
 
     public override void UpdatePhysics()
