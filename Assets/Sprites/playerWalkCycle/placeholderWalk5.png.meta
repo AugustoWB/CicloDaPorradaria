@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c085cedb1c16f3240ad947114cef80fb
+guid: 351fe47a1bef8c945b532410eedbacbc
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -120,8 +120,8 @@ TextureImporter:
         y: 23
         width: 466
         height: 416
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.74, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 72f66ef514a13e94f814ed0ee7f1073a
     internalID: 0
     vertices: []
     indices: 

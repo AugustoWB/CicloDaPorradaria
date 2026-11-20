@@ -87,4 +87,6 @@ public class playerSM : StateMachine
         Gizmos.color = Color.red;
         Gizmos.DrawLine(playerSpriteObj.position, playerSpriteObj.position + Vector3.down * groundCheckDistance);
     }
+
+
 }
