@@ -5,6 +5,7 @@ public class moveState : BaseState
 {
     private playerSM _playerSM;
     private float horizontalInput;
+    private Animator anim;
     private float verticalInput;
     private bool facingRight = true;
     //move speed é definida no playerSM, e é usada para definir a velocidade do player no eixo x.
@@ -21,6 +22,9 @@ public class moveState : BaseState
         Debug.Log("Entrou no estado de Move");
         horizontalInput = 0f;
         verticalInput = 0f;
+
+        anim = _playerSM.GetComponentInChildren<Animator>();
+        if (anim != null) anim.SetBool("EstaAndando", true);
     }
 
     public override void UpdateLogic()
@@ -43,6 +47,7 @@ public class moveState : BaseState
 
     public override void UpdatePhysics()
     {
+
         base.UpdatePhysics();
         if (Mathf.Abs(horizontalInput) != 0 || Mathf.Abs(verticalInput) != 0) // se o input horizontal ou vertical for maior que 0.0001, move o player na direção do input.
         {
@@ -53,6 +58,12 @@ public class moveState : BaseState
         {
             Flip();
         }
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        if (anim != null) anim.SetBool("EstaAndando", false);
     }
     public void Move(float hMove, float vMove)
     {
@@ -81,4 +92,5 @@ public class moveState : BaseState
         scale.x *= -1;
         _playerSM.transform.localScale = scale;
     }
+
 }
