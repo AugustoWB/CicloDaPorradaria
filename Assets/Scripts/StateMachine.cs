@@ -4,17 +4,13 @@ using UnityEngine.Rendering;
 public enum StateLayer // enum pra definir as camadas de estados, que vai ser usada pra definir qual estado é de movimento e qual é de verticalidade (pulo/queda)
 {
     Movement,
-    Vertical,
-    Action,
-    inputs
+    Vertical
 }
 
 public class StateMachine : MonoBehaviour
 {
     BaseState movementState;
     BaseState verticalState;
-    BaseState actionState;
-    BaseState inputState;
 
     void Start()
     {
@@ -38,16 +34,6 @@ public class StateMachine : MonoBehaviour
         {
             verticalState.UpdateLogic();
         }
-
-        if (actionState != null)
-        {
-            actionState.UpdateLogic();
-        }
-
-        if (inputState != null)
-        {
-            inputState.UpdateLogic();
-        }
     }
 
     private void LateUpdate() // Atualiza a física do estado atual caso ela seja diferente de null
@@ -60,16 +46,6 @@ public class StateMachine : MonoBehaviour
         if (verticalState != null)
         {
             verticalState.UpdatePhysics();
-        }
-
-        if (actionState != null)
-        {
-            actionState.UpdatePhysics();
-        }
-
-        if (inputState != null)
-        {
-            inputState.UpdatePhysics();
         }
     }
 
@@ -84,16 +60,6 @@ public class StateMachine : MonoBehaviour
         {
             verticalState?.Exit();
             verticalState = null;
-        }
-        else if (layer == StateLayer.Action)
-        {
-            actionState?.Exit();
-            actionState = null;
-        }
-        else if (layer == StateLayer.inputs)
-        {
-            inputState?.Exit();
-            inputState = null;
         }
     }
 
@@ -117,20 +83,6 @@ public class StateMachine : MonoBehaviour
             verticalState = newState;
             verticalState?.Enter();
             Debug.Log("Entrou no estado: " + verticalState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
-        }
-        else if (layer == StateLayer.Action)
-        {
-            actionState?.Exit();
-            actionState = newState;
-            actionState?.Enter();
-            Debug.Log("Entrou no estado: " + actionState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
-        }
-        else if (layer == StateLayer.inputs)
-        {
-            inputState?.Exit();
-            inputState = newState;
-            inputState?.Enter();
-            Debug.Log("Entrou no estado: " + inputState.name); // Debug para mostrar no console qual estado foi ativado, RETIRAR DEPOIS
         }
     }
 
