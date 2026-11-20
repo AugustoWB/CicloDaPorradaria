@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // para os participantes da aula do professor Fernando, esse aqui seria o script "character" ou algo semelhante, ele vai puxar como base o StateMachine
@@ -7,6 +8,7 @@ public class playerSM : StateMachine
 {
     //área de declaração de variáveis e componentes ________________________
 
+    
     public Rigidbody2D rigidBody;
     public float moveSpeed = 5f;
     [SerializeField]
