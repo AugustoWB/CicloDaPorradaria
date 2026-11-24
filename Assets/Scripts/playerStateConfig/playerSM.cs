@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // para os participantes da aula do professor Fernando, esse aqui seria o script "character" ou algo semelhante, ele vai puxar como base o StateMachine
@@ -7,6 +8,7 @@ public class playerSM : StateMachine
 {
     //área de declaração de variáveis e componentes ________________________
 
+    
     public Rigidbody2D rigidBody;
     public float moveSpeed = 5f;
     [SerializeField]
@@ -30,12 +32,12 @@ public class playerSM : StateMachine
     //fim da área de declaração de variáveis e componentes ________________________
 
     //Começo da lista de estados do player
-    [HideInInspector] public idleState idleState; // esse é o estado de idle, ele vai ser inicializado no Start() e vai ser usado como estado inicial do player (botei ele como public pra poder acessar ele de fora da classe, mas escondi ele do inspector pra não poluir a interface do Unity)
-    [HideInInspector] public moveState moveState;
-    [HideInInspector] public jumpState jumpState;
-    [HideInInspector] public fallingState fallingState;
-    [HideInInspector] public attackState attackState;
-    [HideInInspector] public InputBuffer inputBuffer;
+    [System.NonSerialized] public idleState idleState; // esse é o estado de idle, ele vai ser inicializado no Start() e vai ser usado como estado inicial do player (botei ele como public pra poder acessar ele de fora da classe, mas escondi ele do inspector pra não poluir a interface do Unity)
+    [System.NonSerialized] public moveState moveState;
+    [System.NonSerialized] public jumpState jumpState;
+    [System.NonSerialized] public fallingState fallingState;
+    [System.NonSerialized] public attackState attackState;
+    [System.NonSerialized] public InputBuffer inputBuffer;
 
 
 
