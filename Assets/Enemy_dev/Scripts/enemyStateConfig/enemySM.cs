@@ -116,8 +116,14 @@ public class enemySM : StateMachine
     public void FindPlayer()
     {
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-        if (playerObject != null)
-            player = playerObject.transform;
+        if (playerObject == null)
+        {
+            playerSM playerStateMachine = FindObjectOfType<playerSM>();
+            if (playerStateMachine != null)
+                playerObject = playerStateMachine.gameObject;
+        }
+
+        player = playerObject != null ? playerObject.transform : null;
     }
 
     public float GetDistanceToPlayer()
@@ -261,9 +267,11 @@ public class enemySM : StateMachine
             return;
 
         health -= damageAmount;
+        Debug.Log($"[Dano] {name} recebeu {damageAmount} de dano. Vida restante: {Mathf.Max(0f, health)}");
 
         if (health <= 0f)
         {
+            Debug.Log($"[Dano] {name} morreu.");
             ChangeState(deathState, StateLayer.Movement);
             return;
         }

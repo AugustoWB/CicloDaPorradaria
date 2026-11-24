@@ -9,6 +9,9 @@ public class DummyPlayer : MonoBehaviour
     {
         if (rigidBody == null)
             rigidBody = GetComponent<Rigidbody2D>();
+
+        if (GetComponent<PlayerHealth>() == null)
+            gameObject.AddComponent<PlayerHealth>();
     }
 
     private void FixedUpdate()

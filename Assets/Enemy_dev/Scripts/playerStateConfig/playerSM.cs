@@ -26,6 +26,9 @@ public class playerSM : StateMachine
     public float verticalVelocity;
     public float gravity = 25f;
     public bool canMove = true; // vou usar isso no attack state pra fazer o player não andar caso esteja atacando no chão.
+    [Header("Combate")]
+    public float playerAttackRadius = 1.2f;
+    public LayerMask enemyLayer;
 
 
     //fim da área de declaração de variáveis e componentes ________________________
@@ -55,6 +58,11 @@ public class playerSM : StateMachine
         if (inputBuffer == null)
         {
             inputBuffer = gameObject.AddComponent<InputBuffer>();
+        }
+
+        if (GetComponent<PlayerHealth>() == null)
+        {
+            gameObject.AddComponent<PlayerHealth>();
         }
 
         idleState = new idleState(this); // inicializa o estado de idle, passando a própria instância do playerSM como parâmetro pro construtor do estado de idle

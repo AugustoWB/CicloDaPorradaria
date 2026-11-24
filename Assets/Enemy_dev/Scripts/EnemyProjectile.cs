@@ -60,9 +60,9 @@ public class EnemyProjectile : MonoBehaviour
 
         if (collision.CompareTag("Player"))
         {
-            // Aqui chamará o método de dano do seu colega no futuro:
-            // collision.GetComponent<PlayerHealth>()?.TakeDamage(damage);
-            Debug.Log($"Player tomou {damage} de dano do projétil!");
+            PlayerHealth health = collision.GetComponentInParent<PlayerHealth>();
+            if (health != null)
+                health.TakeDamage(damage);
             Destroy(gameObject);
             return;
         }

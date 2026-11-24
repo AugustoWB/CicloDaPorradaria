@@ -8,6 +8,7 @@ using UnityEngine;
 public class meleeAtkState : BaseState
 {
     private enemySM _enemy;
+    private bool _damageApplied;
 
     private float _dashTimer;
     private Vector2 _dashDir;
@@ -25,6 +26,7 @@ public class meleeAtkState : BaseState
     public override void Enter()
     {
         base.Enter();
+        _damageApplied = false;
 
         // Segurança: se não pode atacar, volta pra fila
         if (!_enemy.CanAttack() || _enemy.player == null)
@@ -51,6 +53,7 @@ public class meleeAtkState : BaseState
         base.UpdateLogic();
 
         if (_enemy.isDead) return;
+        DealMeleeDamage();
 
         _dashTimer -= Time.deltaTime;
 
@@ -107,8 +110,14 @@ public class meleeAtkState : BaseState
 
     private void ApplyDamageToPlayer(Collider2D playerCollider)
     {
-        // Integração futura com o sistema de saúde do player:
-        // playerCollider.GetComponent<PlayerHealth>()?.TakeDamage(_enemy.meleeDamage);
-        Debug.Log($"[Melee] Player tomou {_enemy.meleeDamage} de dano de {_enemy.name}!");
+        if (_damageApplied)
+            return;
+
+        PlayerHealth health = playerCollider.GetComponentInParent<PlayerHealth>();
+        if (health == null)
+            return;
+
+        _damageApplied = true;
+        health.TakeDamage(_enemy.meleeDamage);
     }
 }

@@ -153,8 +153,8 @@ Transform:
   m_GameObject: {fileID: 7538114696204538114}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.36, y: -0.33, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 1}
+  m_LocalPosition: {x: -7.866665, y: 1.1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 181448411982050120}
@@ -337,7 +337,7 @@ MonoBehaviour:
   wanderRadius: 3
   attackRange: 1.2
   attackCooldown: 1.5
-  meleeDamage: 6
+  meleeDamage: 100
   attackRadius: 1.2
   attackPoint: {fileID: 880619256602950874}
   playerLayer:
