@@ -44,6 +44,29 @@ public class InputBuffer : MonoBehaviour
             RegisterInput("Heavy");
         }
     }
+    public bool MatchesSequence(List<string> targetSequence)
+    {
+        // Se o jogador apertou menos botões do que o combo exige, já retorna falso
+        if (_inputHistory.Count < targetSequence.Count) return false;
+
+        // Compara os últimos N botões do histórico com a sequência do combo
+        int startIndex = _inputHistory.Count - targetSequence.Count;
+        for (int i = 0; i < targetSequence.Count; i++)
+        {
+            if (_inputHistory[startIndex + i].ActionName != targetSequence[i])
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Útil para saber se o jogador apertou qualquer botão de ataque para iniciar o estado
+    public bool HasAnyAttackInput()
+    {
+        return _inputHistory.Exists(input => input.ActionName == "Light" || input.ActionName == "Heavy");
+    }
 
     public void RegisterInput(string actionName)
     {
