@@ -1,81 +1,84 @@
 using UnityEngine;
 
+/// <summary>
+/// Ataque ranged: após o wind-up, o inimigo fica COMPLETAMENTE PARADO,
+/// atira o projétil no eixo X em direção ao player e só então retoma o movimento.
+/// Não pode fugir e atacar ao mesmo tempo.
+/// Se tomar dano durante qualquer estado, TakeDamage() em enemySM aciona fleeState.
+/// </summary>
 public class rangedAtkState : BaseState
 {
-    private enemySM _enemySM;
+    private enemySM _enemy;
+
+    private bool _shotFired;
 
     public rangedAtkState(enemySM stateMachine) : base("RangedAttack", stateMachine)
     {
-        _enemySM = stateMachine;
+        _enemy = stateMachine;
     }
 
     public override void Enter()
     {
         base.Enter();
-        _enemySM.FacePlayer();
 
-        if (!_enemySM.CanAttack() || _enemySM.player == null || _enemySM.projectilePrefab == null)
+        _shotFired = false;
+        _enemy.StopMovement(); // imóvel durante o ataque
+        _enemy.FacePlayer();
+
+        // Segurança
+        if (!_enemy.CanAttack() || _enemy.player == null || _enemy.projectilePrefab == null)
         {
-            stateMachine.ChangeState(_enemySM.pursueState, StateLayer.Movement);
+            stateMachine.ChangeState(_enemy.alignState, StateLayer.Movement);
             return;
         }
 
-        _enemySM.nextAttackTime = Time.time + _enemySM.attackCooldown;
-        _enemySM.PlayAttackAnimation();
+        _enemy.nextAttackTime = Time.time + _enemy.attackCooldown;
+        _enemy.PlayAttackAnimation();
         ShootProjectile();
+        _shotFired = true;
     }
 
     public override void UpdateLogic()
     {
         base.UpdateLogic();
 
-        if (_enemySM.isDead)
-            return;
+        if (_enemy.isDead) return;
+        if (!_shotFired)   return;
 
-        if (_enemySM.player == null || !_enemySM.IsPlayerInDetectionRange())
-        {
-            stateMachine.ChangeState(_enemySM.searchState, StateLayer.Movement);
-            return;
-        }
-
-        // Mantém ciclo: após disparar, pursue gerencia distância e próximo tiro
-        stateMachine.ChangeState(_enemySM.pursueState, StateLayer.Movement);
+        // Após disparar, retoma ciclo: alinha de novo (ou vaga se player sumiu)
+        if (_enemy.player != null && _enemy.IsPlayerInDetectionRange())
+            stateMachine.ChangeState(_enemy.alignState, StateLayer.Movement);
+        else
+            stateMachine.ChangeState(_enemy.wanderState, StateLayer.Movement);
     }
 
     public override void UpdatePhysics()
     {
         base.UpdatePhysics();
-
-        if (_enemySM.player == null)
-        {
-            _enemySM.StopMovement();
-            return;
-        }
-
-        _enemySM.FacePlayer();
-
-        float distance = _enemySM.GetDistanceToPlayer();
-        if (distance < _enemySM.preferredDistance - _enemySM.distanceBuffer)
-            _enemySM.MoveAwayFromPlayer();
-        else
-            _enemySM.StopMovement();
+        // Totalmente parado enquanto atira
+        _enemy.StopMovement();
     }
+
+    // ── Disparo ───────────────────────────────────────────────────────────────
 
     private void ShootProjectile()
     {
-        Transform firePoint = _enemySM.firePoint != null ? _enemySM.firePoint : _enemySM.transform;
-        Vector2 directionToPlayer = ((Vector2)_enemySM.player.position - (Vector2)firePoint.position).normalized;
+        Transform origin = _enemy.firePoint != null ? _enemy.firePoint : _enemy.transform;
 
-        GameObject proj = Object.Instantiate(_enemySM.projectilePrefab, firePoint.position, Quaternion.identity);
+        // Projétil vai somente no eixo X em direção ao player
+        float xDir    = _enemy.player.position.x > origin.position.x ? 1f : -1f;
+        Vector2 dir   = new Vector2(xDir, 0f);
+
+        GameObject proj = Object.Instantiate(_enemy.projectilePrefab, origin.position, Quaternion.identity);
         EnemyProjectile projectile = proj.GetComponent<EnemyProjectile>();
 
         if (projectile != null)
         {
-            projectile.Setup(directionToPlayer, _enemySM.projectileDamage);
+            projectile.Setup(dir, _enemy.projectileDamage);
             return;
         }
 
-        Debug.LogWarning($"{_enemySM.name}: o prefab do projétil não tem EnemyProjectile.");
+        Debug.LogWarning($"{_enemy.name}: prefab do projétil não tem componente EnemyProjectile.");
         Object.Destroy(proj);
     }
 }

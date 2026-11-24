@@ -20,6 +20,8 @@ public class enemySM : StateMachine
 
     [Header("IA")]
     public float detectionRange = 10f;
+    [Tooltip("Raio máximo (em unidades) que o inimigo pode andar do ponto de spawn enquanto vaga. 0 = sem limite.")]
+    public float wanderRadius = 3f;
     public float attackRange = 1.5f;
     public float attackCooldown = 1.5f;
 
@@ -45,13 +47,17 @@ public class enemySM : StateMachine
 
     //fim da área de declaração de variáveis e componentes ________________________
 
-    [System.NonSerialized] public searchState searchState;
-    [System.NonSerialized] public pursueState pursueState;
-    [System.NonSerialized] public meleeAtkState meleeAtkState;
-    [System.NonSerialized] public rangedAtkState rangedAtkState;
-    [System.NonSerialized] public deathState deathState;
+    // ── Estados ────────────────────────────────────────────────────────────────
+    [System.NonSerialized] public wanderState   wanderState;    // vaga pros lados ao spawnar
+    [System.NonSerialized] public alignState    alignState;     // se alinha no eixo Y com o player
+    [System.NonSerialized] public windUpState   windUpState;    // para e telegraphs o ataque (1-2s)
+    [System.NonSerialized] public meleeAtkState meleeAtkState;  // avanço e dano no X
+    [System.NonSerialized] public rangedAtkState rangedAtkState;// dispara projétil (imóvel)
+    [System.NonSerialized] public fleeState     fleeState;      // ranged foge ao tomar dano
+    [System.NonSerialized] public deathState    deathState;     // morte
 
     [System.NonSerialized] public Transform player;
+    [System.NonSerialized] public Vector2 spawnPosition;   // ponto de origem do wander
     [System.NonSerialized] public Vector2 personalOffset;
     [System.NonSerialized] public float nextAttackTime;
     [System.NonSerialized] public bool facingRight = true;
@@ -75,6 +81,7 @@ public class enemySM : StateMachine
             firePoint = transform;
 
         personalOffset = Random.insideUnitCircle * offsetRadius;
+        spawnPosition  = transform.position;   // guarda ponto de spawn para o wander
         facingRight = true;
         isDead = false;
 
@@ -90,18 +97,20 @@ public class enemySM : StateMachine
                 detectionRange = attackRange + 2f;
         }
 
-        searchState = new searchState(this);
-        pursueState = new pursueState(this);
-        meleeAtkState = new meleeAtkState(this);
+        wanderState    = new wanderState(this);
+        alignState     = new alignState(this);
+        windUpState    = new windUpState(this);
+        meleeAtkState  = new meleeAtkState(this);
         rangedAtkState = new rangedAtkState(this);
-        deathState = new deathState(this);
+        fleeState      = new fleeState(this);
+        deathState     = new deathState(this);
 
         FindPlayer();
     }
 
     protected override BaseState GetInitialState()
     {
-        return searchState;
+        return wanderState; // começa vagando ao spawnar
     }
 
     public void FindPlayer()
@@ -254,7 +263,14 @@ public class enemySM : StateMachine
         health -= damageAmount;
 
         if (health <= 0f)
+        {
             ChangeState(deathState, StateLayer.Movement);
+            return;
+        }
+
+        // Ranged: foge imediatamente ao tomar dano (não pode atacar e fugir ao mesmo tempo)
+        if (enemyType == EnemyType.Ranged)
+            ChangeState(fleeState, StateLayer.Movement);
     }
 
     public BaseState GetAttackState()

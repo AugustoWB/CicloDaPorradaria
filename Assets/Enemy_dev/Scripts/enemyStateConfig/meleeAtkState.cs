@@ -1,28 +1,48 @@
 using UnityEngine;
 
+/// <summary>
+/// Ataque melee: após o wind-up, dá um avanço rápido no eixo X
+/// em direção ao player e aplica dano.
+/// Depois volta a alignState (ou wanderState se player sumiu).
+/// </summary>
 public class meleeAtkState : BaseState
 {
-    private enemySM _enemySM;
+    private enemySM _enemy;
+
+    private float _dashTimer;
+    private Vector2 _dashDir;
+
+    // Quanto tempo dura o avanço do ataque
+    private const float DASH_DURATION = 0.25f;
+    // Multiplicador de velocidade durante o avanço
+    private const float DASH_SPEED_MULT = 1.8f;
 
     public meleeAtkState(enemySM stateMachine) : base("MeleeAttack", stateMachine)
     {
-        _enemySM = stateMachine;
+        _enemy = stateMachine;
     }
 
     public override void Enter()
     {
         base.Enter();
-        _enemySM.StopMovement();
-        _enemySM.FacePlayer();
 
-        if (!_enemySM.CanAttack() || _enemySM.player == null)
+        // Segurança: se não pode atacar, volta pra fila
+        if (!_enemy.CanAttack() || _enemy.player == null)
         {
-            stateMachine.ChangeState(_enemySM.pursueState, StateLayer.Movement);
+            stateMachine.ChangeState(_enemy.alignState, StateLayer.Movement);
             return;
         }
 
-        _enemySM.nextAttackTime = Time.time + _enemySM.attackCooldown;
-        _enemySM.PlayAttackAnimation();
+        _enemy.FacePlayer();
+        _enemy.nextAttackTime = Time.time + _enemy.attackCooldown;
+        _enemy.PlayAttackAnimation();
+
+        // Direção do avanço: somente no eixo X em direção ao player
+        float xDir = _enemy.player.position.x > _enemy.transform.position.x ? 1f : -1f;
+        _dashDir  = new Vector2(xDir, 0f);
+        _dashTimer = DASH_DURATION;
+
+        // Aplica dano imediatamente (hit box avança com o inimigo via OverlapCircle no Update)
         DealMeleeDamage();
     }
 
@@ -30,55 +50,65 @@ public class meleeAtkState : BaseState
     {
         base.UpdateLogic();
 
-        if (_enemySM.isDead)
-            return;
+        if (_enemy.isDead) return;
 
-        // Após o golpe, volta a perseguir ou buscar
-        if (_enemySM.player == null || !_enemySM.IsPlayerInDetectionRange())
-            stateMachine.ChangeState(_enemySM.searchState, StateLayer.Movement);
-        else
-            stateMachine.ChangeState(_enemySM.pursueState, StateLayer.Movement);
+        _dashTimer -= Time.deltaTime;
+
+        // Fim do avanço → decide próximo estado
+        if (_dashTimer <= 0f)
+        {
+            if (_enemy.player != null && _enemy.IsPlayerInDetectionRange())
+                stateMachine.ChangeState(_enemy.alignState, StateLayer.Movement);
+            else
+                stateMachine.ChangeState(_enemy.wanderState, StateLayer.Movement);
+        }
     }
 
     public override void UpdatePhysics()
     {
         base.UpdatePhysics();
-        _enemySM.StopMovement();
+
+        if (_dashTimer > 0f)
+            // Avanço rápido no X
+            _enemy.rigidBody.linearVelocity = _dashDir * _enemy.moveSpeed * DASH_SPEED_MULT;
+        else
+            _enemy.StopMovement();
     }
+
+    public override void Exit()
+    {
+        base.Exit();
+        _enemy.StopMovement();
+    }
+
+    // ── Lógica de dano ────────────────────────────────────────────────────────
 
     private void DealMeleeDamage()
     {
-        Transform point = _enemySM.attackPoint != null ? _enemySM.attackPoint : _enemySM.transform;
-        Collider2D[] hits = Physics2D.OverlapCircleAll(point.position, _enemySM.attackRadius, _enemySM.playerLayer);
+        Transform point = _enemy.attackPoint != null ? _enemy.attackPoint : _enemy.transform;
 
+        // Tenta com a playerLayer configurada primeiro
+        Collider2D[] hits = _enemy.playerLayer.value != 0
+            ? Physics2D.OverlapCircleAll(point.position, _enemy.attackRadius, _enemy.playerLayer)
+            : new Collider2D[0];
+
+        // Fallback: qualquer colisor com tag Player
         if (hits.Length == 0)
         {
-            Collider2D[] allHits = Physics2D.OverlapCircleAll(point.position, _enemySM.attackRadius);
-            for (int i = 0; i < allHits.Length; i++)
-            {
-                if (allHits[i].CompareTag("Player"))
-                {
-                    ApplyDamageToPlayer(allHits[i]);
-                    return;
-                }
-            }
+            Collider2D[] all = Physics2D.OverlapCircleAll(point.position, _enemy.attackRadius);
+            foreach (var c in all)
+                if (c.CompareTag("Player")) { ApplyDamageToPlayer(c); return; }
             return;
         }
 
-        for (int i = 0; i < hits.Length; i++)
-        {
-            if (hits[i].CompareTag("Player"))
-            {
-                ApplyDamageToPlayer(hits[i]);
-                return;
-            }
-        }
+        foreach (var c in hits)
+            if (c.CompareTag("Player")) { ApplyDamageToPlayer(c); return; }
     }
 
     private void ApplyDamageToPlayer(Collider2D playerCollider)
     {
-        // Aqui chamará o método de dano do seu colega no futuro:
-        // playerCollider.GetComponent<PlayerHealth>()?.TakeDamage(_enemySM.meleeDamage);
-        Debug.Log($"Player tomou {_enemySM.meleeDamage} de dano melee de {_enemySM.name}!");
+        // Integração futura com o sistema de saúde do player:
+        // playerCollider.GetComponent<PlayerHealth>()?.TakeDamage(_enemy.meleeDamage);
+        Debug.Log($"[Melee] Player tomou {_enemy.meleeDamage} de dano de {_enemy.name}!");
     }
 }

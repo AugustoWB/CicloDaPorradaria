@@ -152,7 +152,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7538114696204538114}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.36, y: -0.33, z: 0}
   m_LocalScale: {x: 0.3, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
@@ -278,7 +278,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -330,18 +330,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemySM
   rigidBody: {fileID: 0}
   anim: {fileID: 0}
-  health: 100
+  health: 150
   moveSpeed: 3
   enemyType: 0
-  detectionRange: 10
-  attackRange: 1.5
+  detectionRange: 6
+  wanderRadius: 3
+  attackRange: 1.2
   attackCooldown: 1.5
-  meleeDamage: 15
+  meleeDamage: 6
   attackRadius: 1.2
-  attackPoint: {fileID: 0}
+  attackPoint: {fileID: 880619256602950874}
   playerLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   projectilePrefab: {fileID: 0}
   firePoint: {fileID: 0}
   projectileDamage: 10
@@ -353,4 +354,4 @@ MonoBehaviour:
   offsetInfluence: 0.85
   enemyLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
