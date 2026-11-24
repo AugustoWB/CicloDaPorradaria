@@ -22,12 +22,22 @@ public class idleState : BaseState
 
         base.Enter(); // chama o método Enter() da classe base, que é responsável por executar a lógica de entrada do estado de idle.
         horizontalInput = 0f; // zera o input horizontal do player, pra ele não ficar se movendo enquanto tá no estado de idle
-
     }
 
     public override void UpdateLogic()
     {
         base.UpdateLogic();
+
+        if (Input.GetKeyDown(KeyCode.E)) // tirar isso dps KKKKKKKKKK (ia ser engraçado deixar)
+        {
+            _playerSM.currentHealth -= 1;
+            _playerSM.currentMana -= 1;
+            _playerSM.hud.UpdateHealthBar(_playerSM.currentHealth, _playerSM.maxHealth);
+            _playerSM.hud.UpdateManaBar(_playerSM.currentMana, _playerSM.maxMana);
+            _playerSM.AddDeath();
+            _playerSM.AddKill();
+            _playerSM.RegisterCombo(66);
+        }
 
         horizontalInput = Input.GetAxisRaw("Horizontal");
         verticalInput = Input.GetAxisRaw("Vertical");
