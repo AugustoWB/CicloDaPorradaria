@@ -8,7 +8,10 @@ public class playerSM : StateMachine
 {
     //área de declaração de variáveis e componentes ________________________
 
-    
+    [Header("UI")]
+    public PlayerHUDController hud;
+    public Sprite characterPortrait;
+
     public Rigidbody2D rigidBody;
     public float moveSpeed = 5f;
     [SerializeField]
@@ -44,9 +47,17 @@ public class playerSM : StateMachine
     //status:
     public int playerNumber; // variável pra checar qual player é, que vai ser usada pra diferenciar os players na hora de aplicar os inputs (ainda não implementei a lógica de inputs, mas já deixei a variável aqui pra quando for implementar)
     public int playerLevel;
-    public float healthVar; // variável pra checar a vida do player, que vai ser usada pra checar se o player morreu ou não. (ainda não implementei a morte do player, mas já deixei a variável aqui pra quando for implementar)
-    public float manaVar; // variável pra checar a mana do player, que vai ser usada pra checar se o player pode usar habilidades ou não. (ainda não implementei as habilidades do player, mas já deixei a variável aqui pra quando for implementar)
+    public float maxHealth = 100;
+    public float currentHealth; // variável pra checar a vida do player, que vai ser usada pra checar se o player morreu ou não.
+    public float maxMana = 80; // variável pra checar a mana do player, que vai ser usada pra checar se o player pode usar habilidades ou não. 
+    public float currentMana;
     public float attackDamage; // variável pra checar o dano do ataque do player, que vai ser usada pra checar se o player matou o inimigo ou não. (utilizado no attackState
+    
+    [Header("Pontuação da Partida")]
+    public int kills = 0;
+    public int deaths = 0;
+    public int maxCombo = 0;
+
 
     // aqui em cima é o começo da lista de estados do player. Deve ter uma forma de receber os estados de fora da classe, mas por enquanto vou deixar assim mesmo, depois eu vejo se consigo melhorar isso.
 
@@ -59,6 +70,18 @@ public class playerSM : StateMachine
         jumpState = new jumpState(this);
         fallingState = new fallingState(this);
         attackState = new attackState(this);
+
+        currentHealth = maxHealth;
+        currentMana = maxMana;
+        // Se você não arrastou no Inspector, ele encontra automaticamente na cena
+        if (hud == null)
+        {
+            hud = FindAnyObjectByType<PlayerHUDController>();
+        }
+        hud.SetCharacterInfo("Ardeo", characterPortrait);
+
+        MatchScoreManager.Instance?.RegisterPlayer(this); // setta qual o player no MatchScoreManager (pra pontuar)
+        
     }
 
     protected override BaseState GetInitialState() //aqui é o método que vai retornar o estado inicial do player, que no caso é o estado de idle. Esse comentário é a continuação do comentário do "GetInitialState" que tá lá no StateMachine.cs.
@@ -90,5 +113,27 @@ public class playerSM : StateMachine
         Gizmos.DrawLine(playerSpriteObj.position, playerSpriteObj.position + Vector3.down * groundCheckDistance);
     }
 
+    // funções do scoreboard:
+
+    public void AddKill()
+    {
+        kills++;
+        MatchScoreManager.Instance?.RecalculateLeadership();
+    }
+
+    public void AddDeath()
+    {
+        deaths++;
+        MatchScoreManager.Instance?.RecalculateLeadership();
+    }
+
+    public void RegisterCombo(int currentCombo)
+    {
+        if (currentCombo > maxCombo)
+        {
+            maxCombo = currentCombo;
+            MatchScoreManager.Instance?.RecalculateLeadership();
+        }
+    }
 
 }
