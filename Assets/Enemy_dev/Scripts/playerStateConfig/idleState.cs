@@ -22,6 +22,7 @@ public class idleState : BaseState
 
         base.Enter(); // chama o método Enter() da classe base, que é responsável por executar a lógica de entrada do estado de idle.
         horizontalInput = 0f; // zera o input horizontal do player, pra ele não ficar se movendo enquanto tá no estado de idle
+
     }
 
     public override void UpdateLogic()
@@ -48,7 +49,15 @@ public class idleState : BaseState
         {
             stateMachine.ChangeState(_playerSM.jumpState, StateLayer.Vertical);
         }
+
         //fim da lógica de transição de estados: #################
+
+        // checagem de combate:
+        if (_playerSM.inputBuffer.HasRecentInput("Light") || _playerSM.inputBuffer.HasRecentInput("Heavy"))
+        {
+            stateMachine.ChangeState(_playerSM.attackState, StateLayer.Movement);
+        }
+
     }
 
     public override void UpdatePhysics()

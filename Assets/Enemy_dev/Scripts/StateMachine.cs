@@ -47,7 +47,6 @@ public class StateMachine : MonoBehaviour
         {
             verticalState.UpdatePhysics();
         }
-
     }
 
     public void clearState(StateLayer layer) // Método para limpar o estado atual, chamando o Exit do estado atual e setando ele como null (para usar, por exemplo, para retirar do falling state)

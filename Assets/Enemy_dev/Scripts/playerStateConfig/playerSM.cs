@@ -9,6 +9,8 @@ public class playerSM : StateMachine
 
     public Rigidbody2D rigidBody;
     public float moveSpeed = 5f;
+    [SerializeField]
+    public float runSpeed = 100f;
 
     public Transform playerSpriteObj;
     public Transform playerShadowObj;
@@ -22,14 +24,19 @@ public class playerSM : StateMachine
     public float jumpForce; // força do pulo do player (usando no jumpState)
     public float verticalVelocity;
     public float gravity = 25f;
+    public bool canMove = true; // vou usar isso no attack state pra fazer o player não andar caso esteja atacando no chão.
 
 
     //fim da área de declaração de variáveis e componentes ________________________
 
+    //Começo da lista de estados do player
     [HideInInspector] public idleState idleState; // esse é o estado de idle, ele vai ser inicializado no Start() e vai ser usado como estado inicial do player (botei ele como public pra poder acessar ele de fora da classe, mas escondi ele do inspector pra não poluir a interface do Unity)
     [HideInInspector] public moveState moveState;
     [HideInInspector] public jumpState jumpState;
     [HideInInspector] public fallingState fallingState;
+    [HideInInspector] public attackState attackState;
+    [HideInInspector] public InputBuffer inputBuffer;
+
 
 
     //status:
@@ -37,15 +44,23 @@ public class playerSM : StateMachine
     public int playerLevel;
     public float healthVar; // variável pra checar a vida do player, que vai ser usada pra checar se o player morreu ou não. (ainda não implementei a morte do player, mas já deixei a variável aqui pra quando for implementar)
     public float manaVar; // variável pra checar a mana do player, que vai ser usada pra checar se o player pode usar habilidades ou não. (ainda não implementei as habilidades do player, mas já deixei a variável aqui pra quando for implementar)
+    public float attackDamage; // variável pra checar o dano do ataque do player, que vai ser usada pra checar se o player matou o inimigo ou não. (utilizado no attackState
 
     // aqui em cima é o começo da lista de estados do player. Deve ter uma forma de receber os estados de fora da classe, mas por enquanto vou deixar assim mesmo, depois eu vejo se consigo melhorar isso.
 
     private void Awake()
     {
+        inputBuffer = GetComponent<InputBuffer>(); // referenciando o input buffer pra poder usar ele
+        if (inputBuffer == null)
+        {
+            inputBuffer = gameObject.AddComponent<InputBuffer>();
+        }
+
         idleState = new idleState(this); // inicializa o estado de idle, passando a própria instância do playerSM como parâmetro pro construtor do estado de idle
         moveState = new moveState(this);
         jumpState = new jumpState(this);
         fallingState = new fallingState(this);
+        attackState = new attackState(this);
     }
 
     protected override BaseState GetInitialState() //aqui é o método que vai retornar o estado inicial do player, que no caso é o estado de idle. Esse comentário é a continuação do comentário do "GetInitialState" que tá lá no StateMachine.cs.
@@ -76,4 +91,6 @@ public class playerSM : StateMachine
         Gizmos.color = Color.red;
         Gizmos.DrawLine(playerSpriteObj.position, playerSpriteObj.position + Vector3.down * groundCheckDistance);
     }
+
+
 }

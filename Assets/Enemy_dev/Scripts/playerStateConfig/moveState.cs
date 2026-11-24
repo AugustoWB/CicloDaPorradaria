@@ -5,8 +5,8 @@ public class moveState : BaseState
 {
     private playerSM _playerSM;
     private float horizontalInput;
+    private Animator anim;
     private float verticalInput;
-    private bool canMove = true;
     private bool facingRight = true;
     //move speed é definida no playerSM, e é usada para definir a velocidade do player no eixo x.
     // o short de rigidbody definido no playerSM é: rigidBody
@@ -22,6 +22,9 @@ public class moveState : BaseState
         Debug.Log("Entrou no estado de Move");
         horizontalInput = 0f;
         verticalInput = 0f;
+
+        anim = _playerSM.GetComponentInChildren<Animator>();
+        if (anim != null) anim.SetBool("EstaAndando", true);
     }
 
     public override void UpdateLogic()
@@ -36,10 +39,21 @@ public class moveState : BaseState
         {
             stateMachine.ChangeState(_playerSM.jumpState, StateLayer.Vertical);
         }
+        if (Input.GetKey(KeyCode.LeftShift) && _playerSM.isGrounded && !_playerSM.isJumping)
+        {
+            MoveRun(horizontalInput, verticalInput);
+        };
+
+        // combate:
+        if (_playerSM.inputBuffer.HasRecentInput("Light") || _playerSM.inputBuffer.HasRecentInput("Heavy"))
+        {
+            stateMachine.ChangeState(_playerSM.attackState, StateLayer.Movement);
+        }
     }
 
     public override void UpdatePhysics()
     {
+
         base.UpdatePhysics();
         if (Mathf.Abs(horizontalInput) != 0 || Mathf.Abs(verticalInput) != 0) // se o input horizontal ou vertical for maior que 0.0001, move o player na direção do input.
         {
@@ -51,12 +65,28 @@ public class moveState : BaseState
             Flip();
         }
     }
+
+    public override void Exit()
+    {
+        base.Exit();
+        if (anim != null) anim.SetBool("EstaAndando", false);
+    }
     public void Move(float hMove, float vMove)
     {
         // depois no futuro seria legal arrumar a aceleração do personagem, pra ele começar logo a andar e não ficar deslizando.
-        if (canMove)
+        if (_playerSM.canMove)
         {
             Vector3 targetVelocity = new Vector2(hMove, vMove).normalized * _playerSM.moveSpeed; // normaliza o vetor de velocidade pra não ficar mais rápido na diagonal, e multiplica pela velocidade de movimento do player.
+            _playerSM.rigidBody.linearVelocity = Vector3.SmoothDamp(_playerSM.rigidBody.linearVelocity, targetVelocity, ref targetVelocity, 0.05f);
+
+        }
+    }
+    public void MoveRun(float hMove, float vMove)
+    {
+        // depois no futuro seria legal arrumar a aceleração do personagem, pra ele começar logo a andar e não ficar deslizando.
+        if (_playerSM.canMove)
+        {
+            Vector3 targetVelocity = new Vector2(hMove, vMove).normalized * _playerSM.runSpeed; // normaliza o vetor de velocidade pra não ficar mais rápido na diagonal, e multiplica pela velocidade de movimento do player.
             _playerSM.rigidBody.linearVelocity = Vector3.SmoothDamp(_playerSM.rigidBody.linearVelocity, targetVelocity, ref targetVelocity, 0.05f);
 
         }
@@ -68,4 +98,5 @@ public class moveState : BaseState
         scale.x *= -1;
         _playerSM.transform.localScale = scale;
     }
+
 }
