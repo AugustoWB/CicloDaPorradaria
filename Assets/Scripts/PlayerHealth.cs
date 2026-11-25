@@ -17,9 +17,9 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = maxHealth;
 
         playerSM playerStateMachine = GetComponent<playerSM>();
-        if (playerStateMachine != null && playerStateMachine.healthVar > 0f)
+        if (playerStateMachine != null && playerStateMachine.currentHealth > 0f)
         {
-            currentHealth = playerStateMachine.healthVar;
+            currentHealth = playerStateMachine.currentHealth;
         }
     }
 
@@ -33,7 +33,7 @@ public class PlayerHealth : MonoBehaviour
 
         playerSM playerStateMachine = GetComponent<playerSM>();
         if (playerStateMachine != null)
-            playerStateMachine.healthVar = currentHealth;
+            playerStateMachine.currentHealth = currentHealth;
 
         Debug.Log($"{name} tomou {damageAmount} de dano. Vida: {currentHealth}/{maxHealth}");
 
@@ -53,6 +53,6 @@ public class PlayerHealth : MonoBehaviour
 
         playerSM playerStateMachine = GetComponent<playerSM>();
         if (playerStateMachine != null)
-            playerStateMachine.healthVar = currentHealth;
+            playerStateMachine.currentHealth = currentHealth;
     }
 }

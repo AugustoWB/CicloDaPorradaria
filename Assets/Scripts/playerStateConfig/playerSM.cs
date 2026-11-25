@@ -30,7 +30,10 @@ public class playerSM : StateMachine
     public float verticalVelocity;
     public float gravity = 25f;
     public bool canMove = true; // vou usar isso no attack state pra fazer o player não andar caso esteja atacando no chão.
-
+    
+    [Header("Combate")]
+    public float playerAttackRadius = 1.2f;
+    public LayerMask enemyLayer;
 
     //fim da área de declaração de variáveis e componentes ________________________
 
