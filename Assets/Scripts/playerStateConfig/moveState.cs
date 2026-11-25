@@ -41,7 +41,7 @@ public class moveState : BaseState
         }
         if (Input.GetKey(KeyCode.LeftShift) && _playerSM.isGrounded && !_playerSM.isJumping)
         {
-            MoveRun(horizontalInput, verticalInput); 
+            MoveRun(horizontalInput, verticalInput);
         };
 
         // combate:

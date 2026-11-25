@@ -71,6 +71,7 @@ public class InputBuffer : MonoBehaviour
     public void RegisterInput(string actionName)
     {
         _inputHistory.Add(new BufferedInput(actionName, Time.time));
+        Debug.Log($"[InputBuffer] Ataque {actionName} recebido.");
     }
 
     // Verifica se o histórico recente termina com uma sequência específica (Ex: "Light-Light")
