@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 9033134265113183037}
   - component: {fileID: 2986027892922317968}
   - component: {fileID: 2898835319155887980}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Enemy_Projectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -167,7 +167,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1767826369090434116}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cc85c056c8ce63448799aeb401cd1bf, type: 3}
+  m_Script: {fileID: 11500000, guid: f79bc6f755c047c4aaaba2a08f127646, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   speed: 8

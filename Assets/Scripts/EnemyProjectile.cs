@@ -54,6 +54,9 @@ public class EnemyProjectile : MonoBehaviour
         if (!isInitialized)
             return;
 
+        if (collision.gameObject.layer == LayerMask.NameToLayer("cameraConfiner"))
+            return;
+
         // Ignora outros inimigos
         if (collision.CompareTag("Enemy") || collision.GetComponentInParent<enemySM>() != null)
             return;
@@ -63,11 +66,17 @@ public class EnemyProjectile : MonoBehaviour
             PlayerHealth health = collision.GetComponentInParent<PlayerHealth>();
             if (health != null)
                 health.TakeDamage(damage);
+            else
+                Debug.LogWarning($"{name}: o jogador atingido não tem PlayerHealth.", collision);
+
             Destroy(gameObject);
             return;
         }
 
-        // Obstáculos / paredes
+        if (collision.isTrigger)
+            return;
+
+        Debug.Log($"{name}: atingiu o obstáculo sólido '{collision.name}'.", collision);
         Destroy(gameObject);
     }
 }

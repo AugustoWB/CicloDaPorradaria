@@ -119,37 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &369688222
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 369688223}
-  m_Layer: 0
-  m_Name: spawn-point-left
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &369688223
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 369688222}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.5, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1732897474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &381610392 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1033705349739703688, guid: 81c5d22bdef2bb248841f14bc1aa49b8, type: 3}
@@ -470,37 +439,6 @@ Transform:
   - {fileID: 1732897474}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1543709630
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1543709631}
-  m_Layer: 0
-  m_Name: spawn-point-right
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1543709631
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1543709630}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 47.8, y: -0.8, z: 0}
-  m_LocalScale: {x: 10, y: 10, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1732897474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1694607883
 GameObject:
   m_ObjectHideFlags: 0
@@ -535,84 +473,11 @@ Transform:
   - {fileID: 381610392}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1732897473
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1732897474}
-  - component: {fileID: 1732897475}
-  m_Layer: 0
-  m_Name: wave-spawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1732897474
+--- !u!4 &1732897474 stripped
 Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+  m_PrefabInstance: {fileID: 3772411286193350964}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1732897473}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 48, y: 0.1, z: 0}
-  m_LocalScale: {x: 0, y: 0, z: 0}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1543709631}
-  - {fileID: 369688223}
-  m_Father: {fileID: 1273350836}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1732897475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1732897473}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0babc4b573ea05042b308eafc391da86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
-  waves:
-  - waveName: first-wave-melee
-    enemyPrefabs:
-    - {fileID: 7538114696204538114, guid: 0ab82d695c5653f4f92b9d4a16b7e1ae, type: 3}
-    enemyCount: 3
-    spawnInterval: 0
-  - waveName: second-wave-hybrid
-    enemyPrefabs:
-    - {fileID: 7538114696204538114, guid: 0ab82d695c5653f4f92b9d4a16b7e1ae, type: 3}
-    - {fileID: 5101003460231862961, guid: 70be7a2ca739cd140bd881ff34d7bdab, type: 3}
-    enemyCount: 5
-    spawnInterval: 0
-  - waveName: third-wave-hybrid
-    enemyPrefabs:
-    - {fileID: 7538114696204538114, guid: 0ab82d695c5653f4f92b9d4a16b7e1ae, type: 3}
-    - {fileID: 5101003460231862961, guid: 70be7a2ca739cd140bd881ff34d7bdab, type: 3}
-    enemyCount: 8
-    spawnInterval: 0.8
-  spawnPoints:
-  - {fileID: 1543709631}
-  timeBetweenWaves: 4
-  startOnPlay: 1
-  enemiesParent: {fileID: 0}
-  onWaveStarted:
-    m_PersistentCalls:
-      m_Calls: []
-  onWaveCleared:
-    m_PersistentCalls:
-      m_Calls: []
-  onAllWavesCleared:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1001 &2719113818609159205
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -621,14 +486,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1694607884}
     m_Modifications:
-    - target: {fileID: 2993834183083520611, guid: 70be7a2ca739cd140bd881ff34d7bdab, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2993834183083520611, guid: 70be7a2ca739cd140bd881ff34d7bdab, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2993834183083520611, guid: 70be7a2ca739cd140bd881ff34d7bdab, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.55
@@ -678,6 +535,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 70be7a2ca739cd140bd881ff34d7bdab, type: 3}
+--- !u!1001 &3772411286193350964
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1273350836}
+    m_Modifications:
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704265242543652059, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6092526545915966714, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
+      propertyPath: m_Name
+      value: wave-spawner
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd3b77e30291f0f459a02348b9106aec, type: 3}
 --- !u!1001 &8812836628884508182
 PrefabInstance:
   m_ObjectHideFlags: 0

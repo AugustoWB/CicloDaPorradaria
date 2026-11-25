@@ -337,7 +337,7 @@ MonoBehaviour:
   wanderRadius: 3
   attackRange: 1.2
   attackCooldown: 1.5
-  meleeDamage: 100
+  meleeDamage: 10
   attackRadius: 1.2
   attackPoint: {fileID: 880619256602950874}
   playerLayer:
