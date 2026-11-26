@@ -1,15 +1,19 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class attackState : BaseState
 {
     private playerSM _playerSm;
 
-    private int _comboStep = 0;// 1 = Fraco 1, 2 = Fraco 2, 3 = Fraco 3, 4 = Forte
-    private float _attackTimer = 0f;// Tempo restante do golpe atual
-    private float _attackDuration = 0.4f;// Duração de cada golpe
+    private int _comboStep = 0; // 1 = Fraco 1, 2 = Fraco 2, 3 = Fraco 3, 4 = Forte
+    private float _attackTimer = 0f;
+    private float _attackDuration = 0.4f;
     private bool _nextAttackQueued = false;
     private bool _damageApplied = false;
     private bool _missLogged = false;
+
+    // Guarda quem já levou dano neste golpe específico (permite acertar vários inimigos alinhados)
+    private HashSet<enemySM> _hitEnemies = new HashSet<enemySM>();
 
     public attackState(playerSM stateMachine) : base("Attack", stateMachine)
     {
@@ -19,18 +23,12 @@ public class attackState : BaseState
     public override void Enter()
     {
         base.Enter();
-
-        // Como está na camada Movement, já garantimos que ele pare de deslizar ao entrar
         _playerSm.rigidBody.linearVelocity = Vector2.zero;
 
         if (_playerSm.inputBuffer.HasRecentInput("Heavy"))
-        {
             StartHeavyAttack();
-        }
         else if (_playerSm.inputBuffer.HasRecentInput("Light"))
-        {
             StartLightAttack(1);
-        }
     }
 
     public override void UpdateLogic()
@@ -38,28 +36,22 @@ public class attackState : BaseState
         base.UpdateLogic();
 
         _attackTimer -= Time.deltaTime;
-        if (!_damageApplied && _attackTimer > 0f)
+        if (_attackTimer > 0f)
             ApplyPlayerAttack();
 
-        // Verifica se o jogador apertou o próximo botão enquanto o golpe atual acontece
         if (!_nextAttackQueued)
         {
             if (_comboStep == 1 && _playerSm.inputBuffer.CheckSequence("Light-Light"))
-            {
                 _nextAttackQueued = true;
-            }
             else if (_comboStep == 2 && _playerSm.inputBuffer.CheckSequence("Light-Light-Light"))
-            {
                 _nextAttackQueued = true;
-            }
         }
 
-        // Quando o tempo do golpe atual acaba:
         if (_attackTimer <= 0f)
         {
             if (!_damageApplied && !_missLogged)
             {
-                Debug.Log($"[Player Attack] {_playerSm.attackDamage} de dano: nenhum inimigo no alcance.");
+                Debug.Log($"[Player Attack] {_playerSm.attackDamage} de dano: nenhum inimigo alinhado.");
                 _missLogged = true;
             }
 
@@ -70,7 +62,6 @@ public class attackState : BaseState
             }
             else
             {
-                // Volta para o Idle na camada Movement!
                 stateMachine.ChangeState(_playerSm.idleState, StateLayer.Movement);
             }
         }
@@ -83,6 +74,7 @@ public class attackState : BaseState
         _attackTimer = _attackDuration;
         _damageApplied = false;
         _missLogged = false;
+        _hitEnemies.Clear();
 
         if (step == 1)
         {
@@ -98,7 +90,7 @@ public class attackState : BaseState
         {
             _playerSm.attackDamage = 20f;
             Debug.Log("Combo: Ataque Fraco 3 (Finisher!)");
-            _playerSm.inputBuffer.ClearBuffer(); // Limpa no 3º golpe para não reiniciar o combo
+            _playerSm.inputBuffer.ClearBuffer();
         }
 
         ApplyPlayerAttack();
@@ -112,35 +104,56 @@ public class attackState : BaseState
         _playerSm.attackDamage = 30f;
         _damageApplied = false;
         _missLogged = false;
-        ApplyPlayerAttack();
+        _hitEnemies.Clear();
 
         Debug.Log("Ataque Forte Único!");
         _playerSm.inputBuffer.ClearBuffer();
+        ApplyPlayerAttack();
     }
 
     private void ApplyPlayerAttack()
     {
-        if (_damageApplied)
-            return;
-
         float direction = _playerSm.transform.localScale.x >= 0f ? 1f : -1f;
-        Collider2D playerCollider = _playerSm.GetComponent<Collider2D>();
-        Vector2 playerCenter = playerCollider != null
-            ? playerCollider.bounds.center
-            : _playerSm.transform.position;
-        Vector2 attackPoint = playerCenter + Vector2.right * direction * _playerSm.playerAttackRadius * 0.65f;
-        Collider2D[] hits = Physics2D.OverlapCircleAll(attackPoint, _playerSm.playerAttackRadius);
+
+        Vector2 playerShadowPos = _playerSm.playerShadowObj != null
+            ? (Vector2)_playerSm.playerShadowObj.position
+            : (Vector2)_playerSm.transform.position;
+
+        // Busca colisores próximos à sombra do player
+        Vector2 searchCenter = playerShadowPos + Vector2.right * direction * (_playerSm.playerAttackRadius * 0.5f);
+        Collider2D[] hits = _playerSm.enemyLayer.value != 0
+            ? Physics2D.OverlapCircleAll(searchCenter, _playerSm.playerAttackRadius + 1f, _playerSm.enemyLayer)
+            : Physics2D.OverlapCircleAll(searchCenter, _playerSm.playerAttackRadius + 1f);
 
         foreach (Collider2D hit in hits)
         {
             enemySM enemy = hit.GetComponentInParent<enemySM>();
-            if (enemy != null && !enemy.isDead)
-            {
-                _damageApplied = true;
-                Debug.Log($"[Player Attack] Acertou {enemy.name} com {_playerSm.attackDamage} de dano.");
-                enemy.TakeDamage(_playerSm.attackDamage);
-                return;
-            }
+            if (enemy == null || enemy.isDead || _hitEnemies.Contains(enemy))
+                continue;
+
+            Vector2 enemyShadowPos = enemy.shadowObj != null
+                ? (Vector2)enemy.shadowObj.position
+                : (Vector2)enemy.transform.position;
+
+            // 1. Checa se as sombras estão na mesma linha (eixo Y)
+            float shadowYDiff = Mathf.Abs(playerShadowPos.y - enemyShadowPos.y);
+            if (shadowYDiff > _playerSm.shadowLineTolerance)
+                continue;
+
+            // 2. Checa se o inimigo está à frente do player e dentro do alcance (eixo X)
+            float forwardDistance = (enemyShadowPos.x - playerShadowPos.x) * direction;
+            if (forwardDistance < -0.25f || forwardDistance > _playerSm.playerAttackRadius)
+                continue;
+
+            // Golpe válido!
+            _hitEnemies.Add(enemy);
+            _damageApplied = true;
+
+            Debug.Log($"[Player Attack] Acertou {enemy.name} com {_playerSm.attackDamage} de dano.");
+            enemy.TakeDamage(_playerSm.attackDamage);
+
+            if (enemy.health <= 0f)
+                _playerSm.AddKill();
         }
     }
 
@@ -151,9 +164,7 @@ public class attackState : BaseState
         _nextAttackQueued = false;
         _damageApplied = false;
         _missLogged = false;
-
-        // ESSENCIAL: Limpa qualquer input sobrando antes de voltar para o IdleState,
-        // evitando que o IdleState leia o golpe antigo e entre em loop!
+        _hitEnemies.Clear();
         _playerSm.inputBuffer.ClearBuffer();
     }
 }

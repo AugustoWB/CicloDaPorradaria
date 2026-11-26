@@ -29,7 +29,7 @@ public class InputBuffer : MonoBehaviour
     void Update()
     {
         CleanExpiredInputs();
-        ReadInputs();
+        //ReadInputs();
     }
 
     private void CleanExpiredInputs()
@@ -38,18 +38,19 @@ public class InputBuffer : MonoBehaviour
         _inputHistory.RemoveAll(input => Time.time - input.Timestamp > comboWindow);
     }
 
-    private void ReadInputs()
-    {
-        // depois tem que configurar o "Fire1" (Ataque Fraco) e "Fire2" (Ataque Forte) no Input Manager da Unity (e dar um jeito de fazer com controle)
-        if (Input.GetButtonDown("Fire1"))
-        {
-            RegisterInput("Light");
-        }
-        if (Input.GetButtonDown("Fire2"))
-        {
-            RegisterInput("Heavy");
-        }
-    }
+// ANTIGO, SEM USO AGORA (trocamos pro novo input system e as informações tão sendo recebidas no player SM)
+//    private void ReadInputs()
+//    {
+//        // depois tem que configurar o "Fire1" (Ataque Fraco) e "Fire2" (Ataque Forte) no Input Manager da Unity (e dar um jeito de fazer com controle)
+//        if (Input.GetButtonDown("Fire1"))
+//        {
+//            RegisterInput("Light");
+//        }
+//        if (Input.GetButtonDown("Fire2"))
+//        {
+//            RegisterInput("Heavy");
+//        }
+//    }
     public bool MatchesSequence(List<string> targetSequence)
     {
         // Se o jogador apertou menos botões do que o combo exige, já retorna falso

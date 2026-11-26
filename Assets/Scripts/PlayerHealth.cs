@@ -30,10 +30,13 @@ public class PlayerHealth : MonoBehaviour
 
         nextDamageTime = Time.time + damageCooldown;
         currentHealth = Mathf.Max(0f, currentHealth - damageAmount);
+        
 
         playerSM playerStateMachine = GetComponent<playerSM>();
-        if (playerStateMachine != null)
+        if (playerStateMachine != null){
             playerStateMachine.currentHealth = currentHealth;
+            playerStateMachine.hud?.UpdateHealthBar(currentHealth, maxHealth);
+        }
 
         Debug.Log($"{name} tomou {damageAmount} de dano. Vida: {currentHealth}/{maxHealth}");
 
@@ -52,7 +55,8 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
 
         playerSM playerStateMachine = GetComponent<playerSM>();
-        if (playerStateMachine != null)
+        if (playerStateMachine != null){
             playerStateMachine.currentHealth = currentHealth;
-    }
-}
+            playerStateMachine.hud?.UpdateHealthBar(currentHealth, maxHealth);
+        }
+}}

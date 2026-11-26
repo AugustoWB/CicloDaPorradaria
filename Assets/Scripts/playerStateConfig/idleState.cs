@@ -28,6 +28,10 @@ public class idleState : BaseState
     {
         base.UpdateLogic();
 
+        Vector2 moveInput = _playerSM.moveAction.ReadValue<Vector2>();
+        horizontalInput = moveInput.x;
+        verticalInput = moveInput.y;
+
         if (Input.GetKeyDown(KeyCode.E)) // tirar isso dps KKKKKKKKKK (ia ser engraçado deixar)
         {
             _playerSM.currentHealth -= 1;
@@ -38,9 +42,6 @@ public class idleState : BaseState
             _playerSM.AddKill();
             _playerSM.RegisterCombo(66);
         }
-
-        horizontalInput = Input.GetAxisRaw("Horizontal");
-        verticalInput = Input.GetAxisRaw("Vertical");
 
         //inicio da lógica de transição de estados: #################
 
@@ -55,7 +56,7 @@ public class idleState : BaseState
         }
 
 
-        if (Input.GetButtonDown("Jump") && _playerSM.isGrounded) // se o player apertar o botão de pulo, muda pro estado de jump.
+        if (_playerSM.jumpAction.WasPressedThisFrame() && _playerSM.isGrounded) // se o player apertar o botão de pulo, muda pro estado de jump.
         {
             stateMachine.ChangeState(_playerSM.jumpState, StateLayer.Vertical);
         }
