@@ -6,6 +6,7 @@ public struct BufferedInput
     public string ActionName;
     public float Timestamp;
 
+
     public BufferedInput(string actionName, float timestamp)
     {
         ActionName = actionName;
@@ -15,11 +16,16 @@ public struct BufferedInput
 
 public class InputBuffer : MonoBehaviour
 {
+    private Animator anim;
     [Header("Configurações do Buffer")]
     [SerializeField] private float comboWindow = 2f; // 2 segundos para receber informação
 
     private readonly List<BufferedInput> _inputHistory = new List<BufferedInput>();
 
+    void Start()
+    {
+        anim = GetComponentInChildren<Animator>();
+    }
     void Update()
     {
         CleanExpiredInputs();
@@ -72,6 +78,10 @@ public class InputBuffer : MonoBehaviour
     {
         _inputHistory.Add(new BufferedInput(actionName, Time.time));
         Debug.Log($"[InputBuffer] Ataque {actionName} recebido.");
+        if (actionName == "Light" && anim != null)
+        {
+            anim.SetTrigger("AtacarLeve");
+        }
     }
 
     // Verifica se o histórico recente termina com uma sequência específica (Ex: "Light-Light")
