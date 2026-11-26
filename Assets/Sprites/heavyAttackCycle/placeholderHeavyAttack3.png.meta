@@ -5,9 +5,6 @@ TextureImporter:
   - first:
       213: 4966530987689436352
     second: placeholderHeavyAttack3_0
-  - first:
-      213: -3863980994343855215
-    second: placeholderHeavyAttack3_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,8 +49,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.45, y: 0.05}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -78,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -99,6 +96,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -106,12 +116,12 @@ TextureImporter:
       name: placeholderHeavyAttack3_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 193
-        width: 2913
-        height: 3986
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 74
+        y: 28
+        width: 445
+        height: 607
+      alignment: 9
+      pivot: {x: 0.30668202, y: 0.008239783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -124,34 +134,12 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: placeholderHeavyAttack3_1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 370
-        width: 6
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 19b164502c1606ac0800000000000000
-      internalID: -3863980994343855215
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
-    internalID: 0
+    spriteID: b2467ca4d9166aa42864c76c9ffa7fba
+    internalID: -601162351
     vertices: []
     indices: 
     edges: []
@@ -161,7 +149,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       placeholderHeavyAttack3_0: 4966530987689436352
-      placeholderHeavyAttack3_1: -3863980994343855215
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

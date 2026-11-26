@@ -5,15 +5,6 @@ TextureImporter:
   - first:
       213: 7156487603064413851
     second: placeholderHeavyAttack2_0
-  - first:
-      213: -1404645839338791715
-    second: placeholderHeavyAttack2_1
-  - first:
-      213: 7391849163764901517
-    second: placeholderHeavyAttack2_2
-  - first:
-      213: 5058297804320220023
-    second: placeholderHeavyAttack2_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -58,8 +49,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 9
+  spritePivot: {x: 0.74, y: 0.08}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -84,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -105,6 +96,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -112,12 +116,12 @@ TextureImporter:
       name: placeholderHeavyAttack2_0
       rect:
         serializedVersion: 2
-        x: 72
-        y: 194
-        width: 2514
-        height: 2621
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 30
+        width: 378
+        height: 396
+      alignment: 9
+      pivot: {x: 0.8483693, y: 0.012187081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -130,78 +134,12 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: placeholderHeavyAttack2_1
-      rect:
-        serializedVersion: 2
-        x: 2605
-        y: 2507
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ddc1bfe1d02b18ce0800000000000000
-      internalID: -1404645839338791715
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: placeholderHeavyAttack2_2
-      rect:
-        serializedVersion: 2
-        x: 74
-        y: 768
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d86a97796af159660800000000000000
-      internalID: 7391849163764901517
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: placeholderHeavyAttack2_3
-      rect:
-        serializedVersion: 2
-        x: 74
-        y: 688
-        width: 6
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 77325a29d0fa23640800000000000000
-      internalID: 5058297804320220023
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
-    internalID: 0
+    spriteID: 96189fba02517a949a7faa440b512482
+    internalID: -601894968
     vertices: []
     indices: 
     edges: []
@@ -211,9 +149,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       placeholderHeavyAttack2_0: 7156487603064413851
-      placeholderHeavyAttack2_1: -1404645839338791715
-      placeholderHeavyAttack2_2: 7391849163764901517
-      placeholderHeavyAttack2_3: 5058297804320220023
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
