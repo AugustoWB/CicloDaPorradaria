@@ -611,7 +611,7 @@ GameObject:
   - component: {fileID: 568788187}
   - component: {fileID: 568788190}
   - component: {fileID: 568788191}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: playerSpriteObj
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1464,6 +1464,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1607855403350048099, guid: 0ab82d695c5653f4f92b9d4a16b7e1ae, type: 3}
+      propertyPath: shadowObj
+      value: 
+      objectReference: {fileID: 1918232545}
     - target: {fileID: 3950032269394967385, guid: 0ab82d695c5653f4f92b9d4a16b7e1ae, type: 3}
       propertyPath: m_LocalPosition.x
       value: 23.061073
@@ -2909,6 +2913,11 @@ MonoBehaviour:
     MaxWindowSize: 0
     Padding: 0
   m_LegacyMaxWindowSize: -2
+--- !u!4 &1918232545 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 181448411982050120, guid: 0ab82d695c5653f4f92b9d4a16b7e1ae, type: 3}
+  m_PrefabInstance: {fileID: 1262395282}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2128615835
 GameObject:
   m_ObjectHideFlags: 0
