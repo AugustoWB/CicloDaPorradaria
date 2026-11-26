@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class MatchScoreManager : MonoBehaviour
 {
@@ -54,6 +57,14 @@ public class MatchScoreManager : MonoBehaviour
             bool leadsDeaths = (p.deaths == lowestDeaths);
 
             p.hud.UpdateLeadershipCrowns(leadsKills, leadsDeaths, leadsCombo);
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            SceneManager.LoadScene("testRoom");
         }
     }
 }
