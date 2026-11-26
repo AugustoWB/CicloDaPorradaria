@@ -112,12 +112,12 @@ TextureImporter:
       name: placeholderHeavyAttack5_0
       rect:
         serializedVersion: 2
-        x: 41
-        y: 53
-        width: 1816
-        height: 3634
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 59
+        y: 25
+        width: 268
+        height: 534
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -134,12 +134,12 @@ TextureImporter:
       name: placeholderHeavyAttack5_1
       rect:
         serializedVersion: 2
-        x: 3223
-        y: 3057
-        width: 89
-        height: 107
+        x: 525
+        y: 465
+        width: 15
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -156,12 +156,12 @@ TextureImporter:
       name: placeholderHeavyAttack5_2
       rect:
         serializedVersion: 2
-        x: 2796
-        y: 2160
-        width: 286
-        height: 882
+        x: 463
+        y: 334
+        width: 43
+        height: 130
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -178,12 +178,12 @@ TextureImporter:
       name: placeholderHeavyAttack5_3
       rect:
         serializedVersion: 2
-        x: 1674
-        y: 475
-        width: 1529
-        height: 1629
+        x: 298
+        y: 87
+        width: 226
+        height: 240
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -200,7 +200,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ed0907c7188b46a4ab444c40cd397337
     internalID: 0
     vertices: []
     indices: 

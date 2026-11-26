@@ -103,12 +103,12 @@ TextureImporter:
       name: placeholderHeavyAttack4_0
       rect:
         serializedVersion: 2
-        x: 83
-        y: 198
-        width: 3005
-        height: 3332
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 100
+        y: 32
+        width: 447
+        height: 495
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 0db24a4b1764e7c43b46e9842a3e08e5
     internalID: 0
     vertices: []
     indices: 
