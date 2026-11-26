@@ -5,9 +5,6 @@ TextureImporter:
   - first:
       213: 4966530987689436352
     second: placeholderHeavyAttack3_0
-  - first:
-      213: -3863980994343855215
-    second: placeholderHeavyAttack3_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -106,12 +103,12 @@ TextureImporter:
       name: placeholderHeavyAttack3_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 193
-        width: 2913
-        height: 3986
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 74
+        y: 28
+        width: 445
+        height: 607
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -124,33 +121,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: placeholderHeavyAttack3_1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 370
-        width: 6
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 19b164502c1606ac0800000000000000
-      internalID: -3863980994343855215
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b2467ca4d9166aa42864c76c9ffa7fba
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +136,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       placeholderHeavyAttack3_0: 4966530987689436352
-      placeholderHeavyAttack3_1: -3863980994343855215
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -83,6 +83,10 @@ public class InputBuffer : MonoBehaviour
         {
             anim.SetTrigger("AtacarLeve");
         }
+        else if (actionName == "Heavy" && anim != null)
+        {
+            anim.SetTrigger("AtacarForte");
+        }
     }
 
     // Verifica se o histórico recente termina com uma sequência específica (Ex: "Light-Light")

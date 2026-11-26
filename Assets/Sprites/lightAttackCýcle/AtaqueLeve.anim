@@ -22,22 +22,22 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -2276033980019375764, guid: 06b2eb5484cb87849a508a6c6c5bce2e, type: 3}
-    - time: 0.11111111
+    - time: 0.041666668
       value: {fileID: -4900710996931883969, guid: 59365cd36164f4f4bb6aa14107d97d24, type: 3}
-    - time: 0.22222222
+    - time: 0.083333336
       value: {fileID: 4120522730716733536, guid: 57e23ccc71c285d4e9ce7bced2c1b94c, type: 3}
-    - time: 0.33333334
+    - time: 0.125
       value: {fileID: -900293521742188162, guid: 81d3962d0d8b1114098b11f356d37261, type: 3}
-    - time: 0.44444445
+    - time: 0.16666667
       value: {fileID: -8131509713413881826, guid: cf50fc9c0aea2e74980078ca765d6ff6, type: 3}
-    - time: 0.5555556
+    - time: 0.20833333
       value: {fileID: 7364477150373712951, guid: 0960c165c6ce632429cfd034e2d32ba2, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 9
+  m_SampleRate: 24
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -66,7 +66,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.6666667
+    m_StopTime: 0.25
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
