@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class enemySM : StateMachine
@@ -17,6 +19,7 @@ public class enemySM : StateMachine
     public float health = 100f;
     public float moveSpeed = 3f;
     public EnemyType enemyType = EnemyType.Melee;
+    public Transform shadowObj;
 
     [Header("IA")]
     public float detectionRange = 10f;
@@ -77,6 +80,12 @@ public class enemySM : StateMachine
         if (attackPoint == null)
             attackPoint = transform;
 
+        if (shadowObj == null) // aqui ele vai encontrar o objeto da sombra no enemy ( pra usar no combate )
+        {
+            Transform foundShadow = transform.Find("shadow-placeholder");
+            shadowObj = foundShadow != null ? foundShadow : transform;
+        }
+
         if (firePoint == null)
             firePoint = transform;
 
@@ -118,7 +127,7 @@ public class enemySM : StateMachine
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
         if (playerObject == null)
         {
-            playerSM playerStateMachine = FindObjectOfType<playerSM>();
+            playerSM playerStateMachine = FindAnyObjectByType<playerSM>();
             if (playerStateMachine != null)
                 playerObject = playerStateMachine.gameObject;
         }

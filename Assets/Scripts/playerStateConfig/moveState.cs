@@ -30,16 +30,19 @@ public class moveState : BaseState
     public override void UpdateLogic()
     {
         base.UpdateLogic();
-        horizontalInput = Input.GetAxisRaw("Horizontal");
-        verticalInput = Input.GetAxisRaw("Vertical");
-        if (Mathf.Abs(horizontalInput) == 0 && Mathf.Abs(verticalInput) == 0) // se o input horizontal e vertical forem iguais a 0, muda pro estado de idle.
+
+        Vector2 moveInput = _playerSM.moveAction.ReadValue<Vector2>();
+        horizontalInput = moveInput.x;
+        verticalInput = moveInput.y;
+
+        if (Mathf.Abs(horizontalInput) < Mathf.Epsilon && Mathf.Abs(verticalInput) < Mathf.Epsilon)
             stateMachine.ChangeState(_playerSM.idleState, StateLayer.Movement);
 
-        if (Input.GetButtonDown("Jump") && _playerSM.isGrounded) // se o player apertar o botão de pulo, muda pro estado de jump.
+        if (_playerSM.jumpAction.WasPressedThisFrame() && _playerSM.isGrounded) // se o player apertar o botão de pulo, muda pro estado de jump.
         {
             stateMachine.ChangeState(_playerSM.jumpState, StateLayer.Vertical);
         }
-        if (Input.GetKey(KeyCode.LeftShift) && _playerSM.isGrounded && !_playerSM.isJumping)
+        if (_playerSM.runAction.IsPressed() && _playerSM.isGrounded && !_playerSM.isJumping)
         {
             MoveRun(horizontalInput, verticalInput);
             if (anim != null) anim.SetBool("EstaCorrendo", true);
