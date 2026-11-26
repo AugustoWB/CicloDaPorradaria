@@ -2479,8 +2479,8 @@ MonoBehaviour:
   characterPortrait: {fileID: -3116684188320295734, guid: 72dd43f9ce9bf1448833d8aaf97978bf, type: 3}
   characterName: Ardeo
   rigidBody: {fileID: 1835555629}
-  moveSpeed: 5
-  runSpeed: 20
+  moveSpeed: 4
+  runSpeed: 10
   playerSpriteObj: {fileID: 568788187}
   playerShadowObj: {fileID: 1741405050}
   groundLayer:
