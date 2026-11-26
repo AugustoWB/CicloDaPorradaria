@@ -58,11 +58,17 @@ public class moveState : BaseState
 
     public override void UpdatePhysics()
     {
-
         base.UpdatePhysics();
         if (Mathf.Abs(horizontalInput) != 0 || Mathf.Abs(verticalInput) != 0) // se o input horizontal ou vertical for maior que 0.0001, move o player na direção do input.
         {
-            Move(horizontalInput, verticalInput);
+            if (Input.GetKey(KeyCode.LeftShift) && _playerSM.isGrounded && !_playerSM.isJumping)
+            {
+                MoveRun(horizontalInput, verticalInput);
+            }
+            else
+            {
+                Move(horizontalInput, verticalInput);
+            }
         }
 
         if ((horizontalInput > 0 && !facingRight) || (horizontalInput < 0 && facingRight)) // se o player estiver se movendo para a direita e não estiver virado para a direita, ou se estiver se movendo para a esquerda e não estiver virado para a esquerda, chama a função Flip().
@@ -70,11 +76,8 @@ public class moveState : BaseState
             Flip();
         }
     }
-
     public override void Exit()
     {
-        base.Exit();
-        if (anim != null) anim.SetBool("EstaAndando", false);
         base.Exit();
         if (anim != null)
         {
