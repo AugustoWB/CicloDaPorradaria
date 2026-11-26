@@ -42,7 +42,12 @@ public class moveState : BaseState
         if (Input.GetKey(KeyCode.LeftShift) && _playerSM.isGrounded && !_playerSM.isJumping)
         {
             MoveRun(horizontalInput, verticalInput);
-        };
+            if (anim != null) anim.SetBool("EstaCorrendo", true);
+        }
+        else
+        {
+            if (anim != null) anim.SetBool("EstaCorrendo", false);
+        }
 
         // combate:
         if (_playerSM.inputBuffer.HasRecentInput("Light") || _playerSM.inputBuffer.HasRecentInput("Heavy"))
@@ -70,6 +75,12 @@ public class moveState : BaseState
     {
         base.Exit();
         if (anim != null) anim.SetBool("EstaAndando", false);
+        base.Exit();
+        if (anim != null)
+        {
+            anim.SetBool("EstaAndando", false);
+            anim.SetBool("EstaCorrendo", false);
+        }
     }
     public void Move(float hMove, float vMove)
     {
