@@ -66,6 +66,19 @@ public class enemySM : StateMachine
     [System.NonSerialized] public bool facingRight = true;
     [System.NonSerialized] public bool isDead;
 
+    // O inimigo usa Rigidbody2D — física deve rodar no FixedUpdate.
+    // Sobrescreve o LateUpdate da base e redireciona UpdatePhysics para cá.
+    private void FixedUpdate()
+    {
+        if (isDead) return;
+        // Chama manualmente a atualização de física dos estados ativos
+        // (a StateMachine base usa LateUpdate, que é correto para o player com física manual)
+        base.FixedUpdatePhysics();
+    }
+
+    // Suprime o LateUpdate da base para o inimigo (evita rodar UpdatePhysics duas vezes)
+    protected override void LateUpdate() { }
+
     private void Awake()
     {
         if (rigidBody == null)
@@ -73,6 +86,18 @@ public class enemySM : StateMachine
 
         rigidBody.gravityScale = 0f;
         rigidBody.freezeRotation = true;
+        rigidBody.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+
+        // Zero friction: impede que o inimigo "grude" nas paredes ao ser empurrado contra elas.
+        // Sem isso, o atrito padrão (0.4) faz o rb resistir à velocidade lateral quando em contato,
+        // causando o efeito de "preso na colisão".
+        PhysicsMaterial2D noFriction = new PhysicsMaterial2D("Enemy_NoFriction");
+        noFriction.friction   = 0f;
+        noFriction.bounciness = 0f;
+        rigidBody.sharedMaterial = noFriction;
+
+        // Constraints extras: bloqueia movimento em Z (redundante mas seguro em 2D)
+        rigidBody.constraints = RigidbodyConstraints2D.FreezeRotation;
 
         if (anim == null)
             anim = GetComponentInChildren<Animator>();
@@ -216,7 +241,12 @@ public class enemySM : StateMachine
     public void StopMovement()
     {
         if (rigidBody != null)
+        {
             rigidBody.linearVelocity = Vector2.zero;
+            // Zera forças acumuladas de contato (evita que o rb fique "vibrando" contra paredes)
+            rigidBody.totalForce   = Vector2.zero;
+            rigidBody.totalTorque  = 0f;
+        }
 
         SetMovingAnimation(false);
     }

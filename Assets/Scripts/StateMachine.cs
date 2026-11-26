@@ -36,17 +36,24 @@ public class StateMachine : MonoBehaviour
         }
     }
 
-    private void LateUpdate() // Atualiza a física do estado atual caso ela seja diferente de null
+    // LateUpdate: padrão para física manual (player usa transform + deltaTime)
+    protected virtual void LateUpdate()
     {
         if (movementState != null)
-        {
             movementState.UpdatePhysics();
-        }
 
         if (verticalState != null)
-        {
             verticalState.UpdatePhysics();
-        }
+    }
+
+    // FixedUpdatePhysics: chamado pelo enemySM via FixedUpdate (Rigidbody2D)
+    protected void FixedUpdatePhysics()
+    {
+        if (movementState != null)
+            movementState.UpdatePhysics();
+
+        if (verticalState != null)
+            verticalState.UpdatePhysics();
     }
 
     public void clearState(StateLayer layer) // Método para limpar o estado atual, chamando o Exit do estado atual e setando ele como null (para usar, por exemplo, para retirar do falling state)
