@@ -328,11 +328,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8f3c2e19b4d47a0b6e5d1c0938724fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemySM
-  rigidBody: {fileID: 0}
+  rigidBody: {fileID: 5472826723322499068}
   anim: {fileID: 0}
-  health: 150
+  health: 20
   moveSpeed: 3
   enemyType: 0
+  shadowObj: {fileID: 181448411982050120}
   detectionRange: 6
   wanderRadius: 3
   attackRange: 1.2
